@@ -34,6 +34,11 @@
 :root[data-theme="mint"]{--bg:#f3fbf6;--bg2:#e0f3e7;--fg:#123524;--dim:#55806a;--bd:#a9d3bb;--ac:#0a7d45;--sel:#c8ecd6;--selbg:#0a7d45;--selfg:#ffffff;color-scheme:light}
 :root[data-theme="rose"]{--bg:#fff6f8;--bg2:#fbe4ea;--fg:#3a1420;--dim:#8d5a68;--bd:#e8b7c4;--ac:#b3224f;--sel:#f6cfd9;--selbg:#b3224f;--selfg:#ffffff;color-scheme:light}
 :root[data-theme="lilac"]{--bg:#f8f5ff;--bg2:#ece6fb;--fg:#251a3d;--dim:#6f6392;--bd:#cbbfe9;--ac:#6a3fd1;--sel:#ddd2f6;--selbg:#6a3fd1;--selfg:#ffffff;color-scheme:light}
+:root[data-theme="crimson"]{--bg:#0a0000;--bg2:#180606;--fg:#ff5a5a;--dim:#b23a3a;--bd:#6e1f1f;--ac:#ff7a7a;--sel:#4a1414;--selbg:#ff5a5a;--selfg:#000000;color-scheme:dark}
+:root[data-theme="forest"]{--bg:#08130c;--bg2:#0f2417;--fg:#b8e6a0;--dim:#6fa062;--bd:#2e5a3a;--ac:#8bd56a;--sel:#1d4a2b;--selbg:#b8e6a0;--selfg:#08130c;color-scheme:dark}
+:root[data-theme="cyber"]{--bg:#0b0014;--bg2:#160024;--fg:#ff4fd8;--dim:#a23d94;--bd:#5a1f7a;--ac:#00e5ff;--sel:#3a0f5c;--selbg:#00e5ff;--selfg:#0b0014;color-scheme:dark}
+:root[data-theme="sand"]{--bg:#f6efe0;--bg2:#e9dfc8;--fg:#3b2f1e;--dim:#85735a;--bd:#d0c2a0;--ac:#b5651d;--sel:#e3d4ae;--selbg:#3b2f1e;--selfg:#f6efe0;color-scheme:light}
+:root[data-theme="ice"]{--bg:#f2fbfd;--bg2:#dff1f6;--fg:#0d2b33;--dim:#4f7c88;--bd:#a8d3de;--ac:#007c91;--sel:#c4e6ee;--selbg:#007c91;--selfg:#ffffff;color-scheme:light}
 html,body{height:100%}body{background:var(--bg);color:var(--fg);font:13px var(--ui)}
 .app{height:100%;display:grid;grid-template-columns:230px 1fr;grid-template-rows:auto 1fr auto}
 header{grid-column:1/-1;display:flex;align-items:center;gap:8px;padding:6px 10px;border-bottom:1px solid var(--bd);background:var(--bg2)}
@@ -179,7 +184,7 @@ footer{grid-column:1/-1;display:flex;gap:14px;padding:5px 12px;border-top:1px so
    <label>Tab key inserts <select id="cTab"><option value="2">2 spaces</option><option value="4">4 spaces</option><option value="8">8 spaces</option></select></label>
    <label><input type="checkbox" id="cStat"> show status bar</label>
    <label>auto-lock locked notes after <input type="number" id="cIdle" min="0" max="240" style="width:70px"> min idle (0 = never)</label>
-   <div class="sec">Theme · 12 built in. Pick one, then change any colour (saved to your account)</div>
+   <div class="sec">Theme · 17 built in. Pick one, then change any colour (saved to your account)</div>
    <select id="thSel" onchange="setTheme(this.value)"></select><button onclick="thReset()">reset this theme</button>
    <span id="thCols" style="display:contents"></span>
    <div class="sec">Custom auto-correct (one per line: wrong=right)</div>
@@ -295,7 +300,7 @@ function togBar(){APP.classList.toggle('nobar');pushCfg()}
 function togSide(){if(matchMedia('(max-width:700px)').matches)aside.classList.toggle('open');else{APP.classList.toggle('noside');pushCfg()}}
 
 /* ---------- themes: 12 built in, every colour editable, saved to your account ---------- */
-const THEMES={dark:{n:'Terminal green',d:1},amber:{n:'Amber retro',d:1},ocean:{n:'Ocean',d:1},violet:{n:'Violet night',d:1},slate:{n:'Slate',d:1},charcoal:{n:'Charcoal',d:1},light:{n:'Classic light'},paper:{n:'Paper'},sky:{n:'Sky'},mint:{n:'Mint'},rose:{n:'Rose'},lilac:{n:'Lilac'}};
+const THEMES={dark:{n:'Terminal green',d:1},amber:{n:'Amber retro',d:1},ocean:{n:'Ocean',d:1},violet:{n:'Violet night',d:1},slate:{n:'Slate',d:1},charcoal:{n:'Charcoal',d:1},crimson:{n:'Crimson',d:1},forest:{n:'Forest',d:1},cyber:{n:'Cyber neon',d:1},light:{n:'Classic light'},paper:{n:'Paper'},sky:{n:'Sky'},mint:{n:'Mint'},rose:{n:'Rose'},lilac:{n:'Lilac'},sand:{n:'Sand'},ice:{n:'Ice'}};
 const TV=[['--bg','background'],['--bg2','panels'],['--fg','text'],['--dim','dim text'],['--bd','borders'],['--ac','accent'],['--sel','active row'],['--selbg','selection'],['--selfg','selected text']];
 let thBuilt=false;
 const curTheme=()=>document.documentElement.dataset.theme||'dark';
