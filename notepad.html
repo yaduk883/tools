@@ -22,8 +22,18 @@
 <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;700&family=VT323&family=Noto+Sans+Devanagari&family=Noto+Sans+Tamil&family=Noto+Sans+Telugu&family=Noto+Sans+Kannada&family=Noto+Sans+Malayalam&family=Noto+Sans+Bengali&family=Noto+Sans+Gujarati&family=Noto+Sans+Gurmukhi&display=swap" rel="stylesheet" />
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{--bg:#000;--bg2:#06130a;--fg:#33ff66;--dim:#1fa646;--bd:#1b7a34;--ac:#33ff66;--sel:#0b5a22;color-scheme:dark;--ui:'Fira Code','Courier New',ui-monospace,monospace}
-:root[data-theme="light"]{--bg:#fff;--bg2:#f1f1f1;--fg:#111;--dim:#555;--bd:#bbb;--ac:#0a6a2a;--sel:#cfe8ff;color-scheme:light}
+:root{--bg:#000;--bg2:#06130a;--fg:#33ff66;--dim:#1fa646;--bd:#1b7a34;--ac:#33ff66;--sel:#0b5a22;--selbg:#33ff66;--selfg:#000;color-scheme:dark;--ui:'Fira Code','Courier New',ui-monospace,monospace}
+:root[data-theme="light"]{--bg:#fff;--bg2:#f1f1f1;--fg:#111;--dim:#555;--bd:#bbb;--ac:#0a6a2a;--sel:#cfe8ff;--selbg:#b3d4ff;--selfg:#000;color-scheme:light}
+:root[data-theme="amber"]{--bg:#0d0800;--bg2:#1a1100;--fg:#ffb000;--dim:#b37a00;--bd:#6b4a00;--ac:#ffcc33;--sel:#4a3300;--selbg:#ffb000;--selfg:#000000;color-scheme:dark}
+:root[data-theme="ocean"]{--bg:#06121f;--bg2:#0b1e33;--fg:#7fd4ff;--dim:#4a90b8;--bd:#1d4a70;--ac:#4dc3ff;--sel:#12406b;--selbg:#7fd4ff;--selfg:#031018;color-scheme:dark}
+:root[data-theme="violet"]{--bg:#1e1f29;--bg2:#282a36;--fg:#f8f8f2;--dim:#8f93b0;--bd:#44475a;--ac:#bd93f9;--sel:#44475a;--selbg:#bd93f9;--selfg:#1e1f29;color-scheme:dark}
+:root[data-theme="slate"]{--bg:#0f172a;--bg2:#1e293b;--fg:#e2e8f0;--dim:#94a3b8;--bd:#334155;--ac:#38bdf8;--sel:#334155;--selbg:#38bdf8;--selfg:#0f172a;color-scheme:dark}
+:root[data-theme="charcoal"]{--bg:#121212;--bg2:#1c1c1c;--fg:#e6e6e6;--dim:#9a9a9a;--bd:#3a3a3a;--ac:#ffffff;--sel:#333333;--selbg:#e6e6e6;--selfg:#121212;color-scheme:dark}
+:root[data-theme="paper"]{--bg:#fbf7ee;--bg2:#f0e9d8;--fg:#2b2417;--dim:#7a6c52;--bd:#cdbf9f;--ac:#8a4b08;--sel:#eadfc2;--selbg:#8a4b08;--selfg:#ffffff;color-scheme:light}
+:root[data-theme="sky"]{--bg:#f4f9ff;--bg2:#e3eefb;--fg:#10243e;--dim:#5a7391;--bd:#b5cbe6;--ac:#0b63c5;--sel:#cfe3fb;--selbg:#0b63c5;--selfg:#ffffff;color-scheme:light}
+:root[data-theme="mint"]{--bg:#f3fbf6;--bg2:#e0f3e7;--fg:#123524;--dim:#55806a;--bd:#a9d3bb;--ac:#0a7d45;--sel:#c8ecd6;--selbg:#0a7d45;--selfg:#ffffff;color-scheme:light}
+:root[data-theme="rose"]{--bg:#fff6f8;--bg2:#fbe4ea;--fg:#3a1420;--dim:#8d5a68;--bd:#e8b7c4;--ac:#b3224f;--sel:#f6cfd9;--selbg:#b3224f;--selfg:#ffffff;color-scheme:light}
+:root[data-theme="lilac"]{--bg:#f8f5ff;--bg2:#ece6fb;--fg:#251a3d;--dim:#6f6392;--bd:#cbbfe9;--ac:#6a3fd1;--sel:#ddd2f6;--selbg:#6a3fd1;--selfg:#ffffff;color-scheme:light}
 html,body{height:100%}body{background:var(--bg);color:var(--fg);font:13px var(--ui)}
 .app{height:100%;display:grid;grid-template-columns:230px 1fr;grid-template-rows:auto 1fr auto}
 header{grid-column:1/-1;display:flex;align-items:center;gap:8px;padding:6px 10px;border-bottom:1px solid var(--bd);background:var(--bg2)}
@@ -47,7 +57,7 @@ input[type=color]{padding:0;width:30px;height:26px;cursor:pointer}
 #ed h1{font-size:1.7em;margin:.5em 0}#ed h2{font-size:1.4em;margin:.5em 0}#ed h3{font-size:1.15em;margin:.5em 0}
 #ed ul,#ed ol{margin:.4em 0 .4em 1.6em}#ed a{color:var(--ac);text-decoration:underline}#ed img{max-width:100%}
 #ed table{border-collapse:collapse;margin:.6em 0}#ed td,#ed th{border:1px solid var(--bd);padding:6px 10px;min-width:60px}
-::selection{background:var(--sel)}
+::selection{background:var(--selbg);color:var(--selfg)}
 footer{grid-column:1/-1;display:flex;gap:14px;padding:5px 12px;border-top:1px solid var(--bd);background:var(--bg2);color:var(--dim);font-size:11px;flex-wrap:wrap}
 #ed:empty::before{content:'start typing…';color:var(--dim)}
 .edw{position:relative;flex:1;min-height:0;display:flex}#ed{min-width:0}#inkCv{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.inking #inkCv{cursor:crosshair}
@@ -169,6 +179,9 @@ footer{grid-column:1/-1;display:flex;gap:14px;padding:5px 12px;border-top:1px so
    <label>Tab key inserts <select id="cTab"><option value="2">2 spaces</option><option value="4">4 spaces</option><option value="8">8 spaces</option></select></label>
    <label><input type="checkbox" id="cStat"> show status bar</label>
    <label>auto-lock locked notes after <input type="number" id="cIdle" min="0" max="240" style="width:70px"> min idle (0 = never)</label>
+   <div class="sec">Theme · 12 built in. Pick one, then change any colour (saved to your account)</div>
+   <select id="thSel" onchange="setTheme(this.value)"></select><button onclick="thReset()">reset this theme</button>
+   <span id="thCols" style="display:contents"></span>
    <div class="sec">Custom auto-correct (one per line: wrong=right)</div>
    <textarea id="cAC" placeholder="btw=by the way"></textarea>
    <div class="sec">Account</div>
@@ -264,7 +277,7 @@ function rnGo(){const v=$('rnIn').value.trim();if(v)cur.name=v;else delete cur.n
 /* ---------- settings (stored in Supabase) ---------- */
 function parseAC(){CUSTOM={};(CFG.ac||'').split('\n').forEach(l=>{const p=l.split('=');if(p[0]&&p[1])CUSTOM[p[0].trim().toLowerCase()]=p.slice(1).join('=').trim()})}
 function applyCfg(){spell=CFG.spell!==false;ac=CFG.acOn!==false;fs=CFG.fs||15;ed.style.fontSize=fs+'px';
- if(CFG.theme)document.documentElement.dataset.theme=CFG.theme;$('lang').value=CFG.lang||'en';setLang(true);
+ document.documentElement.dataset.theme=THEMES[CFG.theme]?CFG.theme:'dark';buildTheme();$('lang').value=CFG.lang||'en';setLang(true);
  APP.classList.toggle('nobar',!!CFG.bar);APP.classList.toggle('noside',!!CFG.side);APP.classList.toggle('nostat',CFG.stat===false);
  parseAC();$('cAuto').value=CFG.auto;$('cTab').value=CFG.tab;$('cStat').checked=CFG.stat!==false;$('cIdle').value=CFG.idle;$('cAC').value=CFG.ac||'';$('acct').textContent='signed in as '+email;applyFlags()}
 function pushCfg(){CFG.fs=fs;CFG.spell=spell;CFG.acOn=ac;CFG.lang=$('lang').value;CFG.bar=APP.classList.contains('nobar');CFG.side=APP.classList.contains('noside');CFG.theme=document.documentElement.dataset.theme||'';
@@ -276,10 +289,26 @@ function toggleSpell(){spell=!spell;applyFlags();pushCfg()}
 function toggleAC(){ac=!ac;applyFlags();pushCfg()}
 function setLang(quiet){const l=$('lang').value;ed.lang=l;ed.dir=['ur','ar'].includes(l)?'rtl':'ltr';if(!quiet)pushCfg()}
 $('lang').onchange=()=>setLang();
-function toggleTheme(){const r=document.documentElement,dark=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;r.dataset.theme=dark?'light':'dark';pushCfg()}
+function toggleTheme(){const r=document.documentElement,t=r.dataset.theme||'dark';r.dataset.theme=(THEMES[t]&&THEMES[t].d)?'light':'dark';applyTC();fillTC();pushCfg()}
 function size(d){fs=Math.min(40,Math.max(10,fs+d*2));ed.style.fontSize=fs+'px';pushCfg()}
 function togBar(){APP.classList.toggle('nobar');pushCfg()}
 function togSide(){if(matchMedia('(max-width:700px)').matches)aside.classList.toggle('open');else{APP.classList.toggle('noside');pushCfg()}}
+
+/* ---------- themes: 12 built in, every colour editable, saved to your account ---------- */
+const THEMES={dark:{n:'Terminal green',d:1},amber:{n:'Amber retro',d:1},ocean:{n:'Ocean',d:1},violet:{n:'Violet night',d:1},slate:{n:'Slate',d:1},charcoal:{n:'Charcoal',d:1},light:{n:'Classic light'},paper:{n:'Paper'},sky:{n:'Sky'},mint:{n:'Mint'},rose:{n:'Rose'},lilac:{n:'Lilac'}};
+const TV=[['--bg','background'],['--bg2','panels'],['--fg','text'],['--dim','dim text'],['--bd','borders'],['--ac','accent'],['--sel','active row'],['--selbg','selection'],['--selfg','selected text']];
+let thBuilt=false;
+const curTheme=()=>document.documentElement.dataset.theme||'dark';
+function buildTheme(){if(!thBuilt){thBuilt=true;const o=d=>Object.keys(THEMES).filter(k=>!!THEMES[k].d===d).map(k=>`<option value="${k}">${THEMES[k].n}</option>`).join('');
+  $('thSel').innerHTML='<optgroup label="Dark">'+o(true)+'</optgroup><optgroup label="Light">'+o(false)+'</optgroup>';
+  $('thCols').innerHTML=TV.map(v=>`<label>${v[1]} <input type="color" data-v="${v[0]}" oninput="thSet('${v[0]}',this.value)"></label>`).join('')}
+ applyTC();fillTC()}
+function applyTC(){const r=document.documentElement;TV.forEach(v=>r.style.removeProperty(v[0]));const o=(CFG.tc||{})[curTheme()]||{};for(const k in o)r.style.setProperty(k,o[k])}
+function hex6(s){s=(s||'').trim();if(/^#[0-9a-f]{3}$/i.test(s))s='#'+[...s.slice(1)].map(c=>c+c).join('');return /^#[0-9a-f]{6}$/i.test(s)?s:'#000000'}
+function fillTC(){const gs=getComputedStyle(document.documentElement);$('thSel').value=curTheme();document.querySelectorAll('#thCols input').forEach(i=>i.value=hex6(gs.getPropertyValue(i.dataset.v)))}
+function setTheme(id){document.documentElement.dataset.theme=id;applyTC();fillTC();pushCfg()}
+function thSet(v,val){const t=curTheme();CFG.tc=CFG.tc||{};CFG.tc[t]=CFG.tc[t]||{};CFG.tc[t][v]=val;document.documentElement.style.setProperty(v,val);pushCfg()}
+function thReset(){if(CFG.tc)delete CFG.tc[curTheme()];applyTC();fillTC();pushCfg()}
 
 /* ---------- panels & formatting ---------- */
 const PANELS=['pLink','pTable','pBackup','pLock','pSet','pRename','pSaveAs','pFind'];
