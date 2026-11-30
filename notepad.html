@@ -281,6 +281,12 @@ function rnGo(){const v=$('rnIn').value.trim();if(v)cur.name=v;else delete cur.n
 
 /* ---------- settings (stored in Supabase) ---------- */
 function parseAC(){CUSTOM={};(CFG.ac||'').split('\n').forEach(l=>{const p=l.split('=');if(p[0]&&p[1])CUSTOM[p[0].trim().toLowerCase()]=p.slice(1).join('=').trim()})}
+/* custom auto-correct also for pasted text (typing is handled in the input listener) */
+function acText(t){if(!ac)return t;const ks=Object.keys(CUSTOM).sort((a,b)=>b.length-a.length);if(!ks.length)return t;
+ const re=new RegExp('(?<![\\p{L}\\p{M}\\d])('+ks.map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')(?![\\p{L}\\p{M}\\d])','giu');
+ return t.replace(re,w=>{let r=CUSTOM[w.toLowerCase()];if(r===undefined)return w;if(w.length>1&&w[0]===w[0].toUpperCase()&&w[0]!==w[0].toLowerCase())r=r[0].toUpperCase()+r.slice(1);return r})}
+function acHtml(h){if(!ac||!Object.keys(CUSTOM).length)return h;const d=new DOMParser().parseFromString(h,'text/html'),w=document.createTreeWalker(d.body,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode())n.data=acText(n.data);return d.body.innerHTML}
+$('cAC').addEventListener('input',()=>{CFG.ac=$('cAC').value;parseAC()});
 function applyCfg(){spell=CFG.spell!==false;ac=CFG.acOn!==false;fs=CFG.fs||15;ed.style.fontSize=fs+'px';
  document.documentElement.dataset.theme=THEMES[CFG.theme]?CFG.theme:'dark';buildTheme();$('lang').value=CFG.lang||'en';setLang(true);
  APP.classList.toggle('nobar',!!CFG.bar);APP.classList.toggle('noside',!!CFG.side);APP.classList.toggle('nostat',CFG.stat===false);
@@ -343,7 +349,7 @@ ed.addEventListener('input',e=>{
     if(rep&&(w.toLowerCase()!=='i'||w==='i')){if(w.length>1&&w[0]===w[0].toUpperCase())rep=rep[0].toUpperCase()+rep.slice(1);
      const r=document.createRange();r.setStart(n,o-1-w.length);r.setEnd(n,o);s.removeAllRanges();s.addRange(r);document.execCommand('insertText',false,rep+' ')}}}}
  changed()});
-ed.addEventListener('paste',e=>{e.preventDefault();const cd=e.clipboardData||window.clipboardData,html=cd.getData('text/html');if(html)document.execCommand('insertHTML',false,clean(html));else document.execCommand('insertText',false,cd.getData('text/plain'))});
+ed.addEventListener('paste',e=>{e.preventDefault();const cd=e.clipboardData||window.clipboardData,html=cd.getData('text/html');if(html)document.execCommand('insertHTML',false,acHtml(clean(html)));else document.execCommand('insertText',false,acText(cd.getData('text/plain')))});
 ed.addEventListener('click',e=>{const a=e.target.closest('a');if(a&&(e.ctrlKey||e.metaKey))window.open(a.href,'_blank','noopener')});
 ed.addEventListener('keydown',e=>{if(e.key==='Tab'){e.preventDefault();document.execCommand('insertText',false,' '.repeat(CFG.tab))}});
 document.addEventListener('keydown',e=>{if(!(e.ctrlKey||e.metaKey))return;const k=e.key.toLowerCase();if(k==='s'){e.preventDefault();flush(true)}if(k==='f'){e.preventDefault();openFind(0)}});
