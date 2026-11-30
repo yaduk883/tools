@@ -39,6 +39,15 @@
 :root[data-theme="cyber"]{--bg:#0b0014;--bg2:#160024;--fg:#ff4fd8;--dim:#a23d94;--bd:#5a1f7a;--ac:#00e5ff;--sel:#3a0f5c;--selbg:#00e5ff;--selfg:#0b0014;color-scheme:dark}
 :root[data-theme="sand"]{--bg:#f6efe0;--bg2:#e9dfc8;--fg:#3b2f1e;--dim:#85735a;--bd:#d0c2a0;--ac:#b5651d;--sel:#e3d4ae;--selbg:#3b2f1e;--selfg:#f6efe0;color-scheme:light}
 :root[data-theme="ice"]{--bg:#f2fbfd;--bg2:#dff1f6;--fg:#0d2b33;--dim:#4f7c88;--bd:#a8d3de;--ac:#007c91;--sel:#c4e6ee;--selbg:#007c91;--selfg:#ffffff;color-scheme:light}
+:root[data-theme="midnightpro"]{--bg:#111318;--bg2:#1B1F27;--fg:#E8EAF0;--dim:#96989e;--bd:#44484f;--ac:#8B7CFF;--sel:#3a3963;--selbg:#8B7CFF;--selfg:#000000;color-scheme:dark}
+:root[data-theme="creamy"]{--bg:#F5F0E6;--bg2:#FFFDF8;--fg:#38332D;--dim:#807b73;--bd:#d7d5cf;--ac:#A67C52;--sel:#e6d9ca;--selbg:#A67C52;--selfg:#000000;color-scheme:light}
+:root[data-theme="minimal"]{--bg:#F8F9FB;--bg2:#FFFFFF;--fg:#202124;--dim:#727376;--bd:#d2d3d3;--ac:#3478F6;--sel:#c6d9fc;--selbg:#3478F6;--selfg:#000000;color-scheme:light}
+:root[data-theme="oled"]{--bg:#000000;--bg2:#101010;--fg:#F5F5F5;--dim:#989898;--bd:#3e3e3e;--ac:#00D9A6;--sel:#0c483a;--selbg:#00D9A6;--selfg:#000000;color-scheme:dark}
+:root[data-theme="notion"]{--bg:#F7F7F5;--bg2:#FFFFFF;--fg:#37352F;--dim:#807f7a;--bd:#d7d7d5;--ac:#77736C;--sel:#d9d8d6;--selbg:#77736C;--selfg:#ffffff;color-scheme:light}
+:root[data-theme="ghdark"]{--bg:#0D1117;--bg2:#161B22;--fg:#E6EDF3;--dim:#94999f;--bd:#40454c;--ac:#58A6FF;--sel:#284260;--selbg:#58A6FF;--selfg:#000000;color-scheme:dark}
+:root[data-theme="sage"]{--bg:#F0F4EE;--bg2:#FFFFFF;--fg:#29382D;--dim:#757f76;--bd:#d4d7d5;--ac:#66866B;--sel:#d4ddd6;--selbg:#66866B;--selfg:#000000;color-scheme:light}
+:root[data-theme="lavender"]{--bg:#F5F1FA;--bg2:#FFFFFF;--fg:#30283C;--dim:#7b7484;--bd:#d6d4d8;--ac:#9275C9;--sel:#e0d8f0;--selbg:#9275C9;--selfg:#000000;color-scheme:light}
+:root[data-theme="nord"]{--bg:#2E3440;--bg2:#3B4252;--fg:#ECEFF4;--dim:#a4a8b0;--bd:#5e6572;--ac:#88C0D0;--sel:#516575;--selbg:#88C0D0;--selfg:#000000;color-scheme:dark}
 html,body{height:100%}body{background:var(--bg);color:var(--fg);font:13px var(--ui)}
 .app{height:100%;display:grid;grid-template-columns:230px 1fr;grid-template-rows:auto 1fr auto}
 header{grid-column:1/-1;display:flex;align-items:center;gap:8px;padding:6px 10px;border-bottom:1px solid var(--bd);background:var(--bg2)}
@@ -184,7 +193,7 @@ footer{grid-column:1/-1;display:flex;gap:14px;padding:5px 12px;border-top:1px so
    <label>Tab key inserts <select id="cTab"><option value="2">2 spaces</option><option value="4">4 spaces</option><option value="8">8 spaces</option></select></label>
    <label><input type="checkbox" id="cStat"> show status bar</label>
    <label>auto-lock locked notes after <input type="number" id="cIdle" min="0" max="240" style="width:70px"> min idle (0 = never)</label>
-   <div class="sec">Theme · 17 built in. Pick one, then change any colour (saved to your account)</div>
+   <div class="sec">Theme · 26 built in. Pick one, then change any colour (saved to your account)</div>
    <select id="thSel" onchange="setTheme(this.value)"></select><button onclick="thReset()">reset this theme</button>
    <span id="thCols" style="display:contents"></span>
    <div class="sec">Custom auto-correct (one per line: wrong=right)</div>
@@ -308,7 +317,7 @@ function togBar(){APP.classList.toggle('nobar');pushCfg()}
 function togSide(){if(matchMedia('(max-width:700px)').matches)aside.classList.toggle('open');else{APP.classList.toggle('noside');pushCfg()}}
 
 /* ---------- themes: 12 built in, every colour editable, saved to your account ---------- */
-const THEMES={dark:{n:'Terminal green',d:1},amber:{n:'Amber retro',d:1},ocean:{n:'Ocean',d:1},violet:{n:'Violet night',d:1},slate:{n:'Slate',d:1},charcoal:{n:'Charcoal',d:1},crimson:{n:'Crimson',d:1},forest:{n:'Forest',d:1},cyber:{n:'Cyber neon',d:1},light:{n:'Classic light'},paper:{n:'Paper'},sky:{n:'Sky'},mint:{n:'Mint'},rose:{n:'Rose'},lilac:{n:'Lilac'},sand:{n:'Sand'},ice:{n:'Ice'}};
+const THEMES={dark:{n:'Terminal green',d:1},amber:{n:'Amber retro',d:1},ocean:{n:'Ocean',d:1},violet:{n:'Violet night',d:1},slate:{n:'Slate',d:1},charcoal:{n:'Charcoal',d:1},crimson:{n:'Crimson',d:1},forest:{n:'Forest',d:1},cyber:{n:'Cyber neon',d:1},light:{n:'Classic light'},paper:{n:'Paper'},sky:{n:'Sky'},mint:{n:'Mint'},rose:{n:'Rose'},lilac:{n:'Lilac'},sand:{n:'Sand'},ice:{n:'Ice'},midnightpro:{n:'Midnight Pro',d:1},creamy:{n:'Paper & Cream'},minimal:{n:'Pure Minimal'},oled:{n:'OLED Black',d:1},notion:{n:'Notion Neutral'},ghdark:{n:'GitHub Dark',d:1},sage:{n:'Sage Garden'},lavender:{n:'Lavender Dream'},nord:{n:'Nord Arctic',d:1}};
 const TV=[['--bg','background'],['--bg2','panels'],['--fg','text'],['--dim','dim text'],['--bd','borders'],['--ac','accent'],['--sel','active row'],['--selbg','selection'],['--selfg','selected text']];
 let thBuilt=false;
 const curTheme=()=>document.documentElement.dataset.theme||'dark';
