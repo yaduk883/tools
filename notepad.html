@@ -66,15 +66,18 @@ input:focus,select:focus,textarea:focus{outline:1px solid var(--ac)}
 .panel label{display:flex;gap:6px;align-items:center}.sec{width:100%;border-top:1px solid var(--bd);padding-top:6px;color:var(--dim)}
 #pSet{max-height:45vh;overflow:auto}
 input[type=color]{padding:0;width:30px;height:26px;cursor:pointer}
-#ed{flex:1;overflow:auto;padding:16px;outline:none;line-height:1.65;caret-color:var(--ac);word-break:break-word;
+.edt{flex:1;overflow:auto;padding:16px;outline:none;line-height:1.65;caret-color:var(--ac);word-break:break-word;
  font-family:'Fira Code','Noto Sans Devanagari','Noto Sans Tamil','Noto Sans Telugu','Noto Sans Kannada','Noto Sans Malayalam','Noto Sans Bengali','Noto Sans Gujarati','Noto Sans Gurmukhi',monospace}
-#ed h1{font-size:1.7em;margin:.5em 0}#ed h2{font-size:1.4em;margin:.5em 0}#ed h3{font-size:1.15em;margin:.5em 0}
-#ed ul,#ed ol{margin:.4em 0 .4em 1.6em}#ed a{color:var(--ac);text-decoration:underline}#ed img{max-width:100%}
-#ed table{border-collapse:collapse;margin:.6em 0}#ed td,#ed th{border:1px solid var(--bd);padding:6px 10px;min-width:60px}
+.edt h1{font-size:1.7em;margin:.5em 0}.edt h2{font-size:1.4em;margin:.5em 0}.edt h3{font-size:1.15em;margin:.5em 0}
+.edt ul,.edt ol{margin:.4em 0 .4em 1.6em}.edt a{color:var(--ac);text-decoration:underline}.edt img{max-width:100%}
+.edt table{border-collapse:collapse;margin:.6em 0}.edt td,.edt th{border:1px solid var(--bd);padding:6px 10px;min-width:60px}
 ::selection{background:var(--selbg);color:var(--selfg)}
 footer{grid-column:1/-1;display:flex;gap:14px;padding:5px 12px;border-top:1px solid var(--bd);background:var(--bg2);color:var(--dim);font-size:11px;flex-wrap:wrap}
-#ed:empty::before{content:'start typing…';color:var(--dim)}
-.edw{position:relative;flex:1;min-height:0;display:flex}#ed{min-width:0}#inkCv{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.inking #inkCv{cursor:crosshair}
+.edt:empty::before{content:'start typing…';color:var(--dim)}
+.edw{position:relative;flex:1;min-height:0;display:flex}.edt{min-width:0}#inkCv{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.inking #inkCv{cursor:crosshair}
+.split{flex:1;min-height:0;display:flex}.split .edw{flex:1 1 0}.pane2{display:none;flex:1 1 0;min-width:0;min-height:0;flex-direction:column;border-left:1px solid var(--bd)}.split.on .pane2{display:flex}
+.p2bar{display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:5px 7px;border-bottom:1px solid var(--bd);background:var(--bg2)}.p2bar select{max-width:200px}
+@media(max-width:700px){.split{flex-direction:column}.pane2{border-left:0;border-top:1px solid var(--bd)}}
 .app.noside{grid-template-columns:1fr}.app.noside aside:not(.open){display:none}.nobar #bar{display:none}.nostat footer{display:none}
 .mb{display:flex;gap:2px;flex-wrap:wrap}.mi{position:relative}.mb>.mi>button{border-color:transparent;background:none}.mb>.mi>button:hover{border-color:var(--ac)}
 .dd{display:none;position:absolute;top:100%;left:0;min-width:230px;background:var(--bg2);border:1px solid var(--bd);z-index:60;flex-direction:column;box-shadow:0 4px 14px rgba(0,0,0,.45)}
@@ -84,6 +87,10 @@ footer{grid-column:1/-1;display:flex;gap:14px;padding:5px 12px;border-top:1px so
 #login .box{display:flex;flex-direction:column;gap:8px;width:min(340px,100%)}#login h1{font-size:20px;margin-bottom:6px}
 @media(max-width:700px){.app{grid-template-columns:1fr;grid-template-rows:auto auto 1fr auto}aside{display:none;max-height:35vh}aside.open{display:flex}}
 </style>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari&family=Noto+Serif+Tamil&family=Noto+Serif+Telugu&family=Noto+Serif+Kannada&family=Noto+Serif+Malayalam&family=Noto+Serif+Bengali&family=Noto+Serif+Gujarati&family=Noto+Serif+Gurmukhi&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Hind&family=Mukta&family=Hind+Madurai&family=Mukta+Malar&family=Catamaran&family=Hind+Guntur&family=Mukta+Vaani&family=Hind+Siliguri&family=Hind+Vadodara&family=Mukta+Mahee&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Manjari&family=Chilanka&family=Gayathri&family=Anek+Malayalam&family=Anek+Kannada&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono&family=Inter&family=Lora&family=Noto+Sans+Arabic&family=Noto+Naskh+Arabic&family=Amiri&display=swap" rel="stylesheet" />
 </head>
 <body>
 <div id="login">
@@ -130,6 +137,7 @@ footer{grid-column:1/-1;display:flex;gap:14px;padding:5px 12px;border-top:1px so
    <button onclick="closeMenus();togSide()">Show / hide sidebar</button>
    <button onclick="closeMenus();toggleTheme()">Dark / light theme</button>
    <button onclick="closeMenus();toggleInk()">Ink (draw) mode on / off<span class="k">Esc exits</span></button>
+   <button onclick="closeMenus();toggleSplit()">Split screen on / off</button>
   </div></div>
   <div class="mi"><button onclick="closeMenus();togglePanel('pSet')">Settings</button></div>
  </nav></header>
@@ -152,20 +160,7 @@ footer{grid-column:1/-1;display:flex;gap:14px;padding:5px 12px;border-top:1px so
    <button data-c="insertOrderedList">1. list</button>
    <button onclick="openPanel('pLink')">link</button>
    <button onclick="openPanel('pTable')">table</button>
-   <select id="font" title="Font (selected text, or whole note if nothing selected)">
-    <option value="">Font…</option>
-    <option value="'Fira Code',monospace">Fira Code</option>
-    <option value="'VT323',monospace">VT323 retro</option>
-    <option value="'Courier New',monospace">Courier New</option>
-    <option value="'Noto Sans Devanagari',monospace">Hindi / Marathi</option>
-    <option value="'Noto Sans Tamil',monospace">Tamil</option>
-    <option value="'Noto Sans Telugu',monospace">Telugu</option>
-    <option value="'Noto Sans Kannada',monospace">Kannada</option>
-    <option value="'Noto Sans Malayalam',monospace">Malayalam</option>
-    <option value="'Noto Sans Bengali',monospace">Bengali</option>
-    <option value="'Noto Sans Gujarati',monospace">Gujarati</option>
-    <option value="'Noto Sans Gurmukhi',monospace">Punjabi</option>
-   </select>
+   <button onclick="openFonts()" title="Choose a font for each language">Aa fonts…</button><button onclick="toggleSplit()" title="Show two notes side by side">⇆ split</button>
    <button onclick="size(-1)">A−</button><button onclick="size(1)">A+</button>
    <button id="inkBtn" onclick="toggleInk()" title="Draw on the page itself with mouse, pen or finger">✏ ink: off</button>
    <span id="inkTools" style="display:none">
@@ -205,8 +200,15 @@ footer{grid-column:1/-1;display:flex;gap:14px;padding:5px 12px;border-top:1px so
    <button id="wipeBtn" onclick="wipe()">erase all notes (from Supabase)</button>
    <button onclick="saveCfg()">save settings</button><button onclick="openPanel()">close</button>
   </div>
+  <div class="panel" id="pFonts"><div class="sec">Fonts for: <b id="fNote"></b> (the pane you last clicked). Each choice changes only the words written in that language.</div>
+   <span id="fRows" style="display:contents"></span>
+   <div class="sec">Only the selected text</div><select id="fSel"></select><button onclick="fontSel()">apply to selection</button>
+   <button onclick="fontsReset()">reset fonts of this note</button><button onclick="openPanel()">close</button></div>
   <input type="file" id="openIn" multiple accept=".txt,.html,.htm,.md,.markdown,.csv,.json,.log,text/*" style="display:none">
-  <div class="edw" id="edw"><div id="ed" contenteditable="true" spellcheck="true"></div><canvas id="inkCv"></canvas></div>
+  <div class="split" id="split"><div class="edw" id="edw"><div id="ed" class="edt" contenteditable="true" spellcheck="true"></div><canvas id="inkCv"></canvas></div>
+  <div class="pane2"><div class="p2bar"><select id="n2" title="Note shown in this pane"></select><select id="lang2" title="Spell-check language of this pane"></select>
+   <label><input type="checkbox" onchange="syncOn=this.checked"> sync scroll</label><button onclick="closeSplit()">close split</button></div>
+   <div id="ed2" class="edt" contenteditable="true" spellcheck="true"></div></div></div>
  </main>
  <footer><span id="st">ready</span><span id="wc">0 words</span><span>Ctrl+S saves · Ctrl+F finds · Ctrl+click opens a link</span></footer>
 </div>
@@ -215,8 +217,8 @@ footer{grid-column:1/-1;display:flex;gap:14px;padding:5px 12px;border-top:1px so
 <script>
 /* NOTHING is kept in the browser: no localStorage, sessionStorage, IndexedDB or cookies. Everything lives in Supabase. */
 const URLB='https://hzmellvadxmlfvxlyolb.supabase.co',KEY='sb_publishable__ucEOIATPG3LAhGLgS0WVA_8v-4ZByq';
-const $=id=>document.getElementById(id),ed=$('ed'),aside=$('aside'),APP=$('app'),st=m=>$('st').textContent=m;
-let tok=null,rtok=null,uid=null,email='',rt=null,notes=[],cur=null,timer=null,dirty=false,saveQ=Promise.resolve(),delArm=0,rng=null,NM='',cfgT=null,fi=-1,spell=true,ac=true,fs=15;
+const $=id=>document.getElementById(id),ed=$('ed'),ed2=$('ed2'),aside=$('aside'),APP=$('app'),st=m=>$('st').textContent=m;
+let cur2=null,dirty2=false,timer2=null,AE=ed,syncOn=false,syncing=false,tok=null,rtok=null,uid=null,email='',rt=null,notes=[],cur=null,timer=null,dirty=false,saveQ=Promise.resolve(),delArm=0,rng=null,NM='',cfgT=null,fi=-1,spell=true,ac=true,fs=15;
 const KEYS={};
 let CFG={auto:600,tab:2,stat:true,idle:10,ac:'',theme:'dark',bar:false,side:false,fs:15,spell:true,acOn:true,lang:'en'},CUSTOM={};
 const LANGS=[['en','English'],['hi','Hindi'],['mr','Marathi'],['ta','Tamil'],['te','Telugu'],['kn','Kannada'],['ml','Malayalam'],['bn','Bengali'],['gu','Gujarati'],['pa','Punjabi'],['ur','Urdu'],['ar','Arabic'],['fr','French'],['de','German'],['es','Spanish'],['ja','Japanese'],['zh','Chinese']];
@@ -246,7 +248,7 @@ async function start(){
   notes=[];rows.forEach(r=>{if(r.id==='settings:'+uid)Object.assign(CFG,(r.data||{}).cfg||{});else if(r.data&&r.data.id)notes.push(r.data)});
   $('login').style.display='none';applyCfg();if(!notes.length)notes.push(mk());cur=notes[0];await show()}
  catch(e){$('login').style.display='flex';$('lmsg').textContent=e.message+(/notes/.test(e.message)?' (run the SQL setup from the top of this file first)':'')}}
-function signOut(){tok=rtok=null;location.reload()}
+async function signOut(){await flush();await flush2();tok=rtok=null;location.reload()}
 
 /* ---------- notes ---------- */
 const mk=()=>({id:'n'+(crypto.randomUUID?crypto.randomUUID():Date.now()+''+Math.random()),html:'',font:'',t:Date.now()});
@@ -267,14 +269,14 @@ function renderList(){const q=$('q').value.toLowerCase(),L=$('list');L.innerHTML
   if(n===cur){const m=document.createElement('span');m.textContent=' ⋯';m.style.float='right';b.appendChild(m)}
   const s=document.createElement('small');s.textContent=new Date(n.t).toLocaleString();b.appendChild(s);
   b.onclick=e=>{e.stopPropagation();if(n===cur){rowMenu(b);return}const o=cur;flush().then(()=>{if(o.locked)delete KEYS[o.id]});cur=n;dirty=false;show();aside.classList.remove('open')};
-  b.oncontextmenu=e=>{if(n===cur){e.preventDefault();rowMenu(b)}};L.appendChild(b)})}
+  b.oncontextmenu=e=>{if(n===cur){e.preventDefault();rowMenu(b)}};L.appendChild(b)});fill2()}
 function clean(h){const d=new DOMParser().parseFromString(h,'text/html');
  d.querySelectorAll('script,style,iframe,object,embed,link,meta,base,form,input,button,textarea,select,svg,math,video,audio,source,template').forEach(x=>x.remove());
  d.querySelectorAll('*').forEach(el=>{[...el.attributes].forEach(a=>{const k=a.name.toLowerCase(),v=a.value.trim();
   if(k.startsWith('on')||k==='srcdoc'||k==='formaction'||(k==='href'&&!/^(https?:|mailto:|#)/i.test(v))||(k==='src'&&!/^data:image\/(png|jpe?g|gif|webp);/i.test(v))||(k==='style'&&/url\(|expression|javascript/i.test(v)))el.removeAttribute(a.name)});
   if(el.tagName==='A'){el.rel='noopener noreferrer';el.target='_blank'}});
  return d.body.innerHTML}
-async function show(){const n=cur;INK=!n.locked&&Array.isArray(n.ink)?JSON.parse(JSON.stringify(n.ink)):[];ed.style.fontFamily=n.font||'';
+async function show(){if(cur2&&(cur===cur2||!notes.includes(cur2)))closeSplit();const n=cur;INK=!n.locked&&Array.isArray(n.ink)?JSON.parse(JSON.stringify(n.ink)):[];applyFonts(ed,n);
  if(n.locked&&!KEYS[n.id]){ed.innerHTML='';ed.contentEditable=false;$('pLock').dataset.mode='unlock';$('pw2').style.display='none';$('pwGo').textContent='unlock';$('pwMsg').textContent='';$('pw').value='';openPanel('pLock')}
  else{ed.contentEditable=true;try{ed.innerHTML=clean(n.locked?await dec(n,KEYS[n.id]):n.html)}catch(e){ed.innerHTML=''}if($('pLock').dataset.mode==='unlock')$('pLock').classList.remove('show')}
  renderList();count();inkDraw();st('ready')}
@@ -298,7 +300,7 @@ function acText(t){if(!ac)return t;const ks=Object.keys(CUSTOM).sort((a,b)=>b.le
  return t.replace(new RegExp(parts.join('|'),'giu'),w=>{let r=CUSTOM[w.toLowerCase()];if(r===undefined)return w;if(w.length>1&&w[0]===w[0].toUpperCase()&&w[0]!==w[0].toLowerCase())r=r[0].toUpperCase()+r.slice(1);return r})}
 function acHtml(h){if(!ac||!Object.keys(CUSTOM).length)return h;const d=new DOMParser().parseFromString(h,'text/html'),w=document.createTreeWalker(d.body,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode())n.data=acText(n.data);return d.body.innerHTML}
 $('cAC').addEventListener('input',()=>{CFG.ac=$('cAC').value;parseAC()});
-function applyCfg(){spell=CFG.spell!==false;ac=CFG.acOn!==false;fs=CFG.fs||15;ed.style.fontSize=fs+'px';
+function applyCfg(){spell=CFG.spell!==false;ac=CFG.acOn!==false;fs=CFG.fs||15;ed.style.fontSize=ed2.style.fontSize=fs+'px';
  document.documentElement.dataset.theme=THEMES[CFG.theme]?CFG.theme:'dark';buildTheme();$('lang').value=CFG.lang||'en';setLang(true);
  APP.classList.toggle('nobar',!!CFG.bar);APP.classList.toggle('noside',!!CFG.side);APP.classList.toggle('nostat',CFG.stat===false);
  parseAC();$('cAuto').value=CFG.auto;$('cTab').value=CFG.tab;$('cStat').checked=CFG.stat!==false;$('cIdle').value=CFG.idle;$('cAC').value=CFG.ac||'';$('acct').textContent='signed in as '+email;applyFlags()}
@@ -312,7 +314,7 @@ function toggleAC(){ac=!ac;applyFlags();pushCfg()}
 function setLang(quiet){const l=$('lang').value;ed.lang=l;ed.dir=['ur','ar'].includes(l)?'rtl':'ltr';if(!quiet)pushCfg()}
 $('lang').onchange=()=>setLang();
 function toggleTheme(){const r=document.documentElement,t=r.dataset.theme||'dark';r.dataset.theme=(THEMES[t]&&THEMES[t].d)?'light':'dark';applyTC();fillTC();pushCfg()}
-function size(d){fs=Math.min(40,Math.max(10,fs+d*2));ed.style.fontSize=fs+'px';pushCfg()}
+function size(d){fs=Math.min(40,Math.max(10,fs+d*2));ed.style.fontSize=ed2.style.fontSize=fs+'px';pushCfg()}
 function togBar(){APP.classList.toggle('nobar');pushCfg()}
 function togSide(){if(matchMedia('(max-width:700px)').matches)aside.classList.toggle('open');else{APP.classList.toggle('noside');pushCfg()}}
 
@@ -333,14 +335,14 @@ function thSet(v,val){const t=curTheme();CFG.tc=CFG.tc||{};CFG.tc[t]=CFG.tc[t]||
 function thReset(){if(CFG.tc)delete CFG.tc[curTheme()];applyTC();fillTC();pushCfg()}
 
 /* ---------- panels & formatting ---------- */
-const PANELS=['pLink','pTable','pBackup','pLock','pSet','pRename','pSaveAs','pFind'];
+const PANELS=['pLink','pTable','pBackup','pLock','pSet','pRename','pSaveAs','pFind','pFonts'];
 function openPanel(id){PANELS.forEach(p=>$(p).classList.toggle('show',p===id));
  if(id==='pLink'){const s=rng?rng.toString():'';$('lt').value=s;$('lu').value='';$(s?'lu':'lt').focus()}}
 function togglePanel(id){openPanel($(id).classList.contains('show')?null:id)}
-document.addEventListener('selectionchange',()=>{const s=getSelection();if(s.rangeCount&&ed.contains(s.anchorNode))rng=s.getRangeAt(0).cloneRange()});
-function restoreSel(){ed.focus();if(rng){const s=getSelection();s.removeAllRanges();s.addRange(rng)}}
-function cmd(c,v){restoreSel();document.execCommand(c,false,v||null);changed()}
-function styled(c,v){restoreSel();document.execCommand('styleWithCSS',false,true);document.execCommand(c,false,v);document.execCommand('styleWithCSS',false,false);changed()}
+document.addEventListener('selectionchange',()=>{const s=getSelection();if(s.rangeCount&&(ed.contains(s.anchorNode)||ed2.contains(s.anchorNode)))rng=s.getRangeAt(0).cloneRange()});
+function restoreSel(){const t=(rng&&ed2.contains(rng.startContainer))?ed2:ed;t.focus();if(rng){const s=getSelection();s.removeAllRanges();s.addRange(rng)}return t}
+function cmd(c,v){const t=restoreSel();document.execCommand(c,false,v||null);chg(t)}
+function styled(c,v){const t=restoreSel();document.execCommand('styleWithCSS',false,true);document.execCommand(c,false,v);document.execCommand('styleWithCSS',false,false);chg(t)}
 function toggleHighlight(forceColor){restoreSel();const sel=getSelection();if(!sel.rangeCount)return;
  const par=sel.anchorNode.parentElement,on=par&&par.style&&par.style.backgroundColor;
  if(on&&!forceColor)styled('hiliteColor','transparent');else styled('hiliteColor',$('hlc').value)}
@@ -348,33 +350,32 @@ function textColor(){styled('foreColor',$('fgc').value)}
 $('bar').addEventListener('mousedown',e=>{if(e.target.closest('button'))e.preventDefault()});
 document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>cmd(b.dataset.c));
 $('blk').onchange=e=>{cmd('formatBlock','<'+e.target.value+'>');e.target.value='P'};
-$('font').onchange=e=>{const v=e.target.value;if(!v)return;if(rng&&!rng.collapsed){cmd('fontName',v)}else{cur.font=v;ed.style.fontFamily=v;changed()}e.target.value=''};
 function doLink(){let u=$('lu').value.trim(),t=$('lt').value.trim()||u;if(!u)return;if(!/^(https?:|mailto:)/i.test(u))u='https://'+u;
- const a=document.createElement('a');a.href=u;a.textContent=t;a.rel='noopener noreferrer';a.target='_blank';restoreSel();document.execCommand('insertHTML',false,a.outerHTML+'&nbsp;');openPanel();changed()}
+ const a=document.createElement('a');a.href=u;a.textContent=t;a.rel='noopener noreferrer';a.target='_blank';const w=restoreSel();document.execCommand('insertHTML',false,a.outerHTML+'&nbsp;');openPanel();chg(w)}
 function doTable(){const r=Math.min(30,+$('tr').value||2),c=Math.min(12,+$('tc').value||2);let h='<table>';for(let i=0;i<r;i++){h+='<tr>';for(let j=0;j<c;j++)h+='<td><br></td>';h+='</tr>'}
- restoreSel();document.execCommand('insertHTML',false,h+'</table><p><br></p>');openPanel();changed()}
-ed.addEventListener('input',e=>{
+ const t=restoreSel();document.execCommand('insertHTML',false,h+'</table><p><br></p>');openPanel();chg(t)}
+for(const x of [ed,ed2])x.addEventListener('input',e=>{
  if(ac&&e.inputType==='insertText'&&e.data===' '){const s=getSelection(),n=s.anchorNode,o=s.anchorOffset;
   if(n&&n.nodeType===3){const m=n.textContent.slice(0,o).match(/(?:^|[^\p{L}\p{M}'’\u200c\u200d])([\p{L}\p{M}'’\u200c\u200d]+)[\s\u00a0]$/u);
    if(m){const w=m[1];let rep=CUSTOM[w.toLowerCase()]||FIX[w.toLowerCase()];if(!rep){const x=acText(w);if(x!==w)rep=x}
     if(rep&&(w.toLowerCase()!=='i'||w==='i')){if(w.length>1&&w[0]===w[0].toUpperCase())rep=rep[0].toUpperCase()+rep.slice(1);
      const r=document.createRange();r.setStart(n,o-1-w.length);r.setEnd(n,o);s.removeAllRanges();s.addRange(r);document.execCommand('insertText',false,rep+' ')}}}}
- changed()});
-ed.addEventListener('paste',e=>{e.preventDefault();const cd=e.clipboardData||window.clipboardData,html=cd.getData('text/html');if(html)document.execCommand('insertHTML',false,acHtml(clean(html)));else document.execCommand('insertText',false,acText(cd.getData('text/plain')))});
-ed.addEventListener('click',e=>{const a=e.target.closest('a');if(a&&(e.ctrlKey||e.metaKey))window.open(a.href,'_blank','noopener')});
-ed.addEventListener('keydown',e=>{if(e.key==='Tab'){e.preventDefault();document.execCommand('insertText',false,' '.repeat(CFG.tab))}});
+ (e.currentTarget===ed2?changed2:changed)()});
+for(const x of [ed,ed2])x.addEventListener('paste',e=>{e.preventDefault();const cd=e.clipboardData||window.clipboardData,html=cd.getData('text/html');if(html)document.execCommand('insertHTML',false,acHtml(clean(html)));else document.execCommand('insertText',false,acText(cd.getData('text/plain')))});
+for(const x of [ed,ed2])x.addEventListener('click',e=>{const a=e.target.closest('a');if(a&&(e.ctrlKey||e.metaKey))window.open(a.href,'_blank','noopener')});
+for(const x of [ed,ed2])x.addEventListener('keydown',e=>{if(e.key==='Tab'){e.preventDefault();document.execCommand('insertText',false,' '.repeat(CFG.tab))}});
 document.addEventListener('keydown',e=>{if(!(e.ctrlKey||e.metaKey))return;const k=e.key.toLowerCase();if(k==='s'){e.preventDefault();flush(true)}if(k==='f'){e.preventDefault();openFind(0)}});
-window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
-document.addEventListener('visibilitychange',()=>{if(document.hidden)flush()});
+window.addEventListener('beforeunload',e=>{if(dirty||dirty2){e.preventDefault();e.returnValue=''}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){flush();flush2()}});
 
 /* ---------- find / replace ---------- */
 function openFind(rep){openPanel('pFind');$('frRow').style.display=rep?'contents':'none';$('fq').focus();$('fq').select()}
-function fMatches(){const q=$('fq').value;if(!q)return[];const re=new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),$('fcs').checked?'g':'gi'),out=[],w=document.createTreeWalker(ed,NodeFilter.SHOW_TEXT);let n,m;
+function fMatches(){const q=$('fq').value;if(!q)return[];const re=new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),$('fcs').checked?'g':'gi'),out=[],w=document.createTreeWalker(AE,NodeFilter.SHOW_TEXT);let n,m;
  while(n=w.nextNode()){re.lastIndex=0;while((m=re.exec(n.data)))out.push([n,m.index,m[0].length])}return out}
 function fSel(m){const r=document.createRange();r.setStart(m[0],m[1]);r.setEnd(m[0],m[1]+m[2]);const s=getSelection();s.removeAllRanges();s.addRange(r);m[0].parentElement.scrollIntoView({block:'center'})}
 function fGo(d){const a=fMatches();$('fcount').textContent=a.length+' matches';if(!a.length){fi=-1;return}fi=(fi+d+a.length)%a.length;fSel(a[fi])}
-function fRep(){const a=fMatches();if(!a.length)return;if(fi<0||fi>=a.length)fi=0;fSel(a[fi]);ed.focus();document.execCommand('insertText',false,$('frp').value);changed();fi--;fGo(1)}
-function fAll(){const a=fMatches();if(!a.length)return;ed.focus();const rp=$('frp').value;for(let i=a.length-1;i>=0;i--){fSel(a[i]);document.execCommand('insertText',false,rp)}changed();$('fcount').textContent='replaced '+a.length}
+function fRep(){const a=fMatches();if(!a.length)return;if(fi<0||fi>=a.length)fi=0;fSel(a[fi]);AE.focus();document.execCommand('insertText',false,$('frp').value);chg(AE);fi--;fGo(1)}
+function fAll(){const a=fMatches();if(!a.length)return;AE.focus();const rp=$('frp').value;for(let i=a.length-1;i>=0;i--){fSel(a[i]);document.execCommand('insertText',false,rp)}chg(AE);$('fcount').textContent='replaced '+a.length}
 
 /* ---------- password lock (PBKDF2 + AES-GCM, done before upload) ---------- */
 const b64=b=>{let s='';new Uint8Array(b).forEach(c=>s+=String.fromCharCode(c));return btoa(s)},unb=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
@@ -472,7 +473,7 @@ function openSaveAs(){if(cur.locked&&!KEYS[cur.id])return;$('saName').value=titl
 function saveAs(){NM=$('saName').value.replace(/\.(txt|md|docx|html)$/i,'').trim();exp($('saFmt').value);NM='';openPanel()}
 
 /* ---------- backup ---------- */
-function fillBackup(){flush();$('bk').value=JSON.stringify({app:'notepad',notes})}
+function fillBackup(){flush();flush2();$('bk').value=JSON.stringify({app:'notepad',notes})}
 function copyBk(){$('bk').select();try{document.execCommand('copy');st('backup copied ✓')}catch(e){}}
 function restore(){try{const d=JSON.parse($('bk').value);if(!Array.isArray(d.notes))throw 0;let a=0;
  d.notes.forEach(n=>{if(n&&typeof n.html==='string'&&!notes.some(x=>x.id===n.id)){const m={...n,id:String(n.id||mk().id),t:n.t||Date.now()};notes.push(m);save1(m).catch(e=>st('SAVE FAILED: '+e.message));a++}});
@@ -508,6 +509,51 @@ function inkUndo(){if(INK.length){INK.pop();inkDraw();changed()}}
 function inkClear(){const b=$('inkClr');if(!inkArm){inkArm=1;b.textContent='sure?';setTimeout(()=>{inkArm=0;b.textContent='clear ink'},3000);return}
  inkArm=0;b.textContent='clear ink';INK=[];inkDraw();changed()}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&inkOn)toggleInk()});
+/* ---------- fonts: one font per language, applied only to that language's letters ---------- */
+const DEF="'Fira Code','Noto Sans Devanagari','Noto Sans Tamil','Noto Sans Telugu','Noto Sans Kannada','Noto Sans Malayalam','Noto Sans Bengali','Noto Sans Gujarati','Noto Sans Gurmukhi',monospace";
+const SC=[['latin','English / Latin',["'Fira Code'","'JetBrains Mono'","'VT323'","'Courier New'","'Inter'","'Lora'","Georgia","Arial"]],
+ ['dev','Hindi / Marathi',["'Noto Sans Devanagari'","'Noto Serif Devanagari'","'Hind'","'Mukta'"]],
+ ['ta','Tamil',["'Noto Sans Tamil'","'Noto Serif Tamil'","'Hind Madurai'","'Mukta Malar'","'Catamaran'"]],
+ ['te','Telugu',["'Noto Sans Telugu'","'Noto Serif Telugu'","'Hind Guntur'","'Mukta Vaani'"]],
+ ['kn','Kannada',["'Noto Sans Kannada'","'Noto Serif Kannada'","'Anek Kannada'"]],
+ ['ml','Malayalam',["'Noto Sans Malayalam'","'Noto Serif Malayalam'","'Manjari'","'Chilanka'","'Gayathri'","'Anek Malayalam'"]],
+ ['bn','Bengali',["'Noto Sans Bengali'","'Noto Serif Bengali'","'Hind Siliguri'"]],
+ ['gu','Gujarati',["'Noto Sans Gujarati'","'Noto Serif Gujarati'","'Hind Vadodara'"]],
+ ['pa','Punjabi',["'Noto Sans Gurmukhi'","'Noto Serif Gurmukhi'","'Mukta Mahee'"]],
+ ['ar','Arabic / Urdu',["'Noto Sans Arabic'","'Noto Naskh Arabic'","'Amiri'"]]];
+const SCORDER=['dev','ta','te','kn','ml','bn','gu','pa','ar'],fname=f=>f.replace(/['"]/g,'');
+/* The Latin font always comes first so a language font can never take over English letters; each language font only has glyphs for its own script. */
+function stackFor(n){const F=n.fonts||{};if(!Object.keys(F).length&&!n.font)return '';const a=[F.latin||"'Fira Code'"];SCORDER.forEach(k=>{if(F[k])a.push(F[k])});if(n.font)a.push(n.font);return a.join(',')+','+DEF}
+function applyFonts(el,n){el.style.fontFamily=stackFor(n)}
+const AN=()=>AE===ed2&&cur2?cur2:cur;
+$('fRows').innerHTML=SC.map(c=>`<label>${c[1]} <select data-s="${c[0]}" onchange="setSF('${c[0]}',this.value)"><option value="">automatic</option>${c[2].map(f=>`<option value="${f}">${fname(f)}</option>`).join('')}</select></label>`).join('');
+$('fSel').innerHTML='<option value="">choose a font…</option>'+SC.flatMap(c=>c[2]).filter((f,i,a)=>a.indexOf(f)===i).map(f=>`<option value="${f}">${fname(f)}</option>`).join('');
+function openFonts(){if($('pFonts').classList.contains('show')){openPanel();return}openPanel('pFonts');fillFonts()}
+function fillFonts(){const n=AN();$('fNote').textContent=title(n);document.querySelectorAll('#fRows select').forEach(x=>x.value=(n.fonts||{})[x.dataset.s]||'')}
+function setSF(k,v){const n=AN(),t=AE;n.fonts=n.fonts||{};if(v)n.fonts[k]=v;else delete n.fonts[k];if(!Object.keys(n.fonts).length)delete n.fonts;applyFonts(t,n);chg(t)}
+function fontsReset(){const n=AN(),t=AE;delete n.fonts;delete n.font;applyFonts(t,n);fillFonts();chg(t)}
+function fontSel(){const v=$('fSel').value;if(!v)return;if(!rng||rng.collapsed){st('select some text first, or pick a font for a whole language above');return}styled('fontName',v+','+(stackFor(AN())||DEF));$('fSel').value=''}
+
+/* ---------- split screen: two notes side by side ---------- */
+const sp=$('split');
+$('lang2').innerHTML=$('lang').innerHTML;
+function chg(t){(t===ed2?changed2:changed)()}
+function changed2(){dirty2=true;st('typing (second pane)…');clearTimeout(timer2);timer2=setTimeout(flush2,CFG.auto)}
+async function flush2(force){if(!cur2||!tok)return;clearTimeout(timer2);if(!force&&!dirty2)return;const n=cur2;n.html=ed2.innerHTML;n.t=Date.now();dirty2=false;st('saving…');
+ try{await save1(n);st('saved to Supabase ✓')}catch(e){dirty2=true;st('SAVE FAILED (second pane): '+e.message)}renderList()}
+function fill2(){if(!sp.classList.contains('on'))return;const sel=$('n2'),list=[...notes].filter(n=>n!==cur&&!n.locked).sort((a,b)=>b.t-a.t),sig=list.map(n=>n.id+title(n)).join('|')+(cur2?cur2.id:'');
+ if(sel._sig===sig)return;sel._sig=sig;sel.innerHTML='';const add=(v,t)=>{const o=document.createElement('option');o.value=v;o.textContent=t;sel.appendChild(o)};
+ add('__new','+ new empty note');list.forEach(n=>add(n.id,title(n)));if(cur2&&!list.includes(cur2))add(cur2.id,title(cur2));sel.value=cur2?cur2.id:'__new'}
+function showPane2(){const n=cur2,l=n.lang||'en';applyFonts(ed2,n);ed2.lang=l;ed2.dir=['ur','ar'].includes(l)?'rtl':'ltr';$('lang2').value=l;ed2.innerHTML=clean(n.html||'')}
+async function pick2(n){await flush2();cur2=n;sp.classList.add('on');showPane2();$('n2')._sig='';fill2();renderList()}
+async function openSplit(){await flush();let n=[...notes].filter(x=>x!==cur&&!x.locked).sort((a,b)=>b.t-a.t)[0];if(!n){n=mk();notes.push(n)}await pick2(n)}
+async function closeSplit(){await flush2();cur2=null;sp.classList.remove('on');ed2.innerHTML='';AE=ed;renderList()}
+function toggleSplit(){sp.classList.contains('on')?closeSplit():openSplit()}
+$('n2').onchange=e=>{const v=e.target.value;if(v==='__new'){const n=mk();notes.push(n);pick2(n)}else{const n=notes.find(x=>x.id===v);if(n)pick2(n)}};
+$('lang2').onchange=()=>{const l=$('lang2').value;ed2.lang=l;ed2.dir=['ur','ar'].includes(l)?'rtl':'ltr';if(cur2){cur2.lang=l;changed2()}};
+ed.addEventListener('focusin',()=>AE=ed);ed2.addEventListener('focusin',()=>AE=ed2);
+function syncTo(a,b){if(!syncOn||syncing)return;syncing=true;b.scrollTop=a.scrollTop/Math.max(1,a.scrollHeight-a.clientHeight)*(b.scrollHeight-b.clientHeight);requestAnimationFrame(()=>syncing=false)}
+ed.addEventListener('scroll',()=>syncTo(ed,ed2));ed2.addEventListener('scroll',()=>syncTo(ed2,ed));
 inkSize();
 </script>
 </body>
