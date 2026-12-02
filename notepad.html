@@ -56,12 +56,12 @@ aside .top{padding:8px;display:flex;flex-direction:column;gap:6px}
 #list{overflow-y:auto;flex:1}
 .n{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--bd);color:var(--fg);padding:8px 10px;font:inherit;cursor:pointer;border-radius:0}
 .n small{display:block;color:var(--dim);font-size:11px}.n.on{background:var(--sel)}
-main{display:flex;flex-direction:column;min-height:0;min-width:0}
-.bar{display:flex;flex-wrap:wrap;gap:5px;padding:7px;border-bottom:1px solid var(--bd);align-items:center}
+main{display:flex;flex-direction:column;min-width:0}
+.bar{display:flex;flex-wrap:wrap;gap:5px;padding:7px;border-bottom:1px solid var(--bd);align-items:center;max-height:28vh;overflow-y:auto}
 button,select,input,textarea{font:inherit;background:var(--bg);color:var(--fg);border:1px solid var(--bd);border-radius:4px;padding:5px 8px}
 button{cursor:pointer}button:hover,button.act{border-color:var(--ac);color:var(--ac)}
 input:focus,select:focus,textarea:focus{outline:1px solid var(--ac)}
-.panel{display:none;gap:6px;flex-wrap:wrap;padding:7px;border-bottom:1px solid var(--bd);background:var(--bg2);align-items:center}
+.panel{display:none;gap:6px;flex-wrap:wrap;padding:7px;border-bottom:1px solid var(--bd);background:var(--bg2);align-items:center;max-height:36vh;overflow:auto}
 .panel.show{display:flex}.panel textarea{width:100%;height:110px}.panel input[type=number]{width:70px}
 .panel label{display:flex;gap:6px;align-items:center}.sec{width:100%;border-top:1px solid var(--bd);padding-top:6px;color:var(--dim)}
 #pSet{max-height:45vh;overflow:auto}
@@ -70,16 +70,18 @@ input[type=color]{padding:0;width:30px;height:26px;cursor:pointer}
  font-family:'Fira Code','Noto Sans Devanagari','Noto Sans Tamil','Noto Sans Telugu','Noto Sans Kannada','Noto Sans Malayalam','Noto Sans Bengali','Noto Sans Gujarati','Noto Sans Gurmukhi',monospace}
 .edt h1{font-size:1.7em;margin:.5em 0}.edt h2{font-size:1.4em;margin:.5em 0}.edt h3{font-size:1.15em;margin:.5em 0}
 .edt ul,.edt ol{margin:.4em 0 .4em 1.6em}.edt a{color:var(--ac);text-decoration:underline}.edt img{max-width:100%}
-.edt table{border-collapse:collapse;margin:.6em 0}.edt td,.edt th{border:1px solid var(--bd);padding:6px 10px;min-width:60px}
+.edt table{border-collapse:collapse;margin:.6em 0}.edt td,.edt th{border:1px solid var(--bd);padding:6px 10px;min-width:24px}
 ::selection{background:var(--selbg);color:var(--selfg)}
-footer{grid-column:1/-1;display:flex;gap:14px;padding:5px 12px;border-top:1px solid var(--bd);background:var(--bg2);color:var(--dim);font-size:11px;flex-wrap:wrap}
+footer{grid-column:1/-1;display:flex;gap:14px;padding:5px 12px;border-top:1px solid var(--bd);background:var(--bg2);color:var(--dim);font-size:11px;flex-wrap:nowrap;overflow:hidden;white-space:nowrap}
 .edt:empty::before{content:'start typing…';color:var(--dim)}
 .edw{position:relative;flex:1;min-height:0;display:flex}.edt{min-width:0}#inkCv{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.inking #inkCv{cursor:crosshair}
-.split{flex:1;min-height:0;display:flex}.pane1{flex:1 1 0;min-width:0;min-height:0;display:flex;flex-direction:column}.pane1 .edw{flex:1;min-height:0}.pane2{display:none;flex:1 1 0;min-width:0;min-height:0;flex-direction:column;border-left:1px solid var(--bd)}.split.on .pane2{display:flex}
-.paneBar{display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:5px 7px;border-bottom:1px solid var(--bd);background:var(--bg2)}.paneBar select{max-width:200px}.p1bar{display:none}.split.on .p1bar{display:flex}.ptitle{max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ps{color:var(--dim);font-size:11px}.fpanel{max-height:40vh;overflow:auto}
+.split{flex:1;min-height:160px;display:flex}.pane1{flex:1 1 0;min-width:0;min-height:0;display:flex;flex-direction:column}.pane1 .edw{flex:1;min-height:0}.pane2{display:none;flex:1 1 0;min-width:0;min-height:0;flex-direction:column;border-left:1px solid var(--bd)}.split.on .pane2{display:flex}
+.paneBar{display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:5px 7px;border-bottom:1px solid var(--bd);background:var(--bg2);max-height:20vh;overflow:auto}.paneBar select{max-width:200px}.p1bar{display:none}.split.on .p1bar{display:flex}.ptitle{max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ps{color:var(--dim);font-size:11px}.fpanel{max-height:40vh;overflow:auto}
 ::highlight(pane1),::highlight(pane2){background:var(--selbg);color:var(--selfg)}
 @media(max-width:700px){.split{flex-direction:column}.pane2{border-left:0;border-top:1px solid var(--bd)}}
 .app.noside{grid-template-columns:1fr}.app.noside aside:not(.open){display:none}.nobar #bar{display:none}.nostat footer{display:none}
+@media(max-width:700px){footer span:last-child{display:none}}
+#pasteBar{position:fixed;right:12px;bottom:44px;z-index:70;display:none;gap:6px;align-items:center;background:var(--bg2);border:1px solid var(--bd);padding:6px 8px;border-radius:6px;box-shadow:0 4px 14px rgba(0,0,0,.45)}#pasteBar.show{display:flex}
 .mb{display:flex;gap:2px;flex-wrap:wrap}.mi{position:relative}.mb>.mi>button{border-color:transparent;background:none}.mb>.mi>button:hover{border-color:var(--ac)}
 .dd{display:none;position:absolute;top:100%;left:0;min-width:230px;background:var(--bg2);border:1px solid var(--bd);z-index:60;flex-direction:column;box-shadow:0 4px 14px rgba(0,0,0,.45)}
 .dd.show{display:flex}.dd.rm{position:fixed}.dd button{border:0;border-radius:0;text-align:left;background:none;white-space:nowrap}.dd button:hover{background:var(--sel)}
@@ -94,6 +96,7 @@ footer{grid-column:1/-1;display:flex;gap:14px;padding:5px 12px;border-top:1px so
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono&family=Inter&family=Lora&family=Noto+Sans+Arabic&family=Noto+Naskh+Arabic&family=Amiri&display=swap" rel="stylesheet" />
 </head>
 <body>
+<div id="pasteBar"><span>Pasted. Keep it as:</span><button onclick="repaste('rich')">source formatting</button><button onclick="repaste('plain')">plain text</button><button onclick="hidePB()">×</button></div>
 <div id="login">
  <div class="box">
   <h1>Notepad</h1>
@@ -123,7 +126,12 @@ footer{grid-column:1/-1;display:flex;gap:14px;padding:5px 12px;border-top:1px so
   <div class="mi"><button onclick="menu(this)">Edit</button><div class="dd">
    <button onclick="closeMenus();cmd('undo')">Undo</button>
    <button onclick="closeMenus();cmd('redo')">Redo</button>
-   <button onclick="closeMenus();ed.focus();document.execCommand('selectAll')">Select all</button><hr>
+   <button onclick="closeMenus();menuCopy('cut')">Cut</button>
+   <button onclick="closeMenus();menuCopy('rich')">Copy (keep formatting)</button>
+   <button onclick="closeMenus();menuCopy('plain')">Copy as plain text</button>
+   <button onclick="closeMenus();menuPaste('rich')">Paste (keep formatting)<span class="k">Ctrl+V</span></button>
+   <button onclick="closeMenus();menuPaste('plain')">Paste as plain text<span class="k">Ctrl+Shift+V</span></button><hr>
+   <button onclick="closeMenus();AE.focus();document.execCommand('selectAll')">Select all</button><hr>
    <button onclick="closeMenus();openFind(0)">Find…<span class="k">Ctrl+F</span></button>
    <button onclick="closeMenus();openFind(1)">Find and replace…</button><hr>
    <button id="spBtn" onclick="closeMenus();toggleSpell()">Spell check</button>
@@ -132,6 +140,7 @@ footer{grid-column:1/-1;display:flex;gap:14px;padding:5px 12px;border-top:1px so
   <div class="mi"><button onclick="menu(this)">Insert</button><div class="dd">
    <button onclick="closeMenus();openPanel('pLink')">Link…</button>
    <button onclick="closeMenus();openPanel('pTable')">Table…</button>
+   <button onclick="closeMenus();openPanel('pTbl')">Table tools (borders, sizes, rows, columns)…</button>
   </div></div>
   <div class="mi"><button onclick="menu(this)">View</button><div class="dd">
    <button onclick="closeMenus();togBar()">Show / hide toolbar</button>
@@ -160,8 +169,8 @@ footer{grid-column:1/-1;display:flex;gap:14px;padding:5px 12px;border-top:1px so
    <button data-c="insertUnorderedList">• list</button>
    <button data-c="insertOrderedList">1. list</button>
    <button onclick="openPanel('pLink')">link</button>
-   <button onclick="openPanel('pTable')">table</button>
-   <button onclick="togF()" title="Choose a font for each language (for the pane you last clicked)">Aa fonts…</button><button onclick="toggleSplit()" title="Show two notes side by side">⇆ split</button>
+   <button onclick="openPanel('pTable')">table</button><button onclick="togglePanel('pTbl')" title="Borders, cell sizes, add or delete rows and columns">table tools</button>
+   <button onclick="togF()" title="Choose a font for each language (for the pane you last clicked)">Aa fonts…</button><select id="tbFont" title="Font for the SELECTED text only"><option value="">font (selected text)…</option></select><select id="tbSize" title="Size for the SELECTED text only"><option value="">size (selected text)…</option><option value="10">10 px</option><option value="11">11 px</option><option value="12">12 px</option><option value="13">13 px</option><option value="14">14 px</option><option value="16">16 px</option><option value="18">18 px</option><option value="20">20 px</option><option value="24">24 px</option><option value="28">28 px</option><option value="32">32 px</option><option value="40">40 px</option><option value="48">48 px</option></select><button onclick="toggleSplit()" title="Show two notes side by side">⇆ split</button>
    <button onclick="size(-1)">A−</button><button onclick="size(1)">A+</button>
    <button id="inkBtn" onclick="toggleInk()" title="Draw on the page itself with mouse, pen or finger">✏ ink: off</button>
    <span id="inkTools" style="display:none">
@@ -174,6 +183,14 @@ footer{grid-column:1/-1;display:flex;gap:14px;padding:5px 12px;border-top:1px so
 
   <div class="panel" id="pLink"><input id="lt" placeholder="display text" /><input id="lu" placeholder="https://example.com" style="flex:1;min-width:160px" /><button onclick="doLink()">insert</button><button onclick="openPanel()">cancel</button></div>
   <div class="panel" id="pTable">rows <input id="tr" type="number" min="1" max="30" value="3" /> columns <input id="tc" type="number" min="1" max="12" value="3" /><button onclick="doTable()">insert</button><button onclick="openPanel()">cancel</button></div>
+  <div class="panel" id="pTbl"><div class="sec">Table tools · click inside a table cell first. Tip: drag a cell's right edge or bottom edge with the mouse to resize it.</div>
+   <label>border <select id="tbW"><option value="0">none</option><option value="1" selected>1 px</option><option value="2">2 px</option><option value="3">3 px</option><option value="4">4 px</option><option value="6">6 px</option></select></label><input type="color" id="tbC" value="#33ff66" title="Border colour"><button onclick="tbBorder()">apply to whole table</button>
+   <label>cell padding <select id="tbP"><option>2</option><option>4</option><option selected>6</option><option>10</option><option>14</option><option>20</option></select> px</label><button onclick="tbPad()">apply</button>
+   <label>column width <input type="number" id="tbCW" min="20" max="1200" value="150" style="width:80px"> px</label><button onclick="tbColW()">set this column</button>
+   <label>row height <input type="number" id="tbRH" min="16" max="600" value="30" style="width:80px"> px</label><button onclick="tbRowH()">set this row</button>
+   <button onclick="tbEqual()">equal columns</button><button onclick="tbFit()">fit to page width</button>
+   <div class="sec">Rows and columns</div>
+   <button onclick="tbAdd('rowB')">row above</button><button onclick="tbAdd('rowA')">row below</button><button onclick="tbAdd('colL')">column left</button><button onclick="tbAdd('colR')">column right</button><button onclick="tbDel('row')">delete row</button><button onclick="tbDel('col')">delete column</button><button onclick="tbDel('table')">delete table</button><button onclick="openPanel()">close</button></div>
   <div class="panel" id="pLock"><input id="pw" type="password" autocomplete="off" placeholder="password" /><input id="pw2" type="password" autocomplete="off" placeholder="repeat password" /><button id="pwGo" onclick="lockGo()">lock note</button><button onclick="openPanel()">cancel</button><span id="pwMsg" style="color:var(--ac)"></span>
    <p style="width:100%;color:var(--dim)">Encrypted on this device (AES-256) before it is sent to Supabase. If you forget the password the note cannot be recovered. Leaving a locked note locks it again.</p></div>
   <div class="panel" id="pRename"><input id="rnIn" placeholder="note name" style="flex:1;min-width:160px"><button onclick="rnGo()">rename</button><button onclick="openPanel()">cancel</button><span style="color:var(--dim)">names are not encrypted, even on locked notes</span></div>
@@ -188,6 +205,7 @@ footer{grid-column:1/-1;display:flex;gap:14px;padding:5px 12px;border-top:1px so
    <label>autosave delay (ms) <input type="number" id="cAuto" min="200" max="10000" step="100" style="width:90px"></label>
    <label>Tab key inserts <select id="cTab"><option value="2">2 spaces</option><option value="4">4 spaces</option><option value="8">8 spaces</option></select></label>
    <label><input type="checkbox" id="cStat"> show status bar</label>
+   <label>Ctrl+V pastes <select id="cPaste"><option value="rich">keep formatting</option><option value="plain">plain text only</option></select></label>
    <label>auto-lock locked notes after <input type="number" id="cIdle" min="0" max="240" style="width:70px"> min idle (0 = never)</label>
    <div class="sec">Theme · 26 built in. Pick one, then change any colour (saved to your account)</div>
    <select id="thSel" onchange="setTheme(this.value)"></select><button onclick="thReset()">reset this theme</button>
@@ -310,10 +328,10 @@ $('cAC').addEventListener('input',()=>{CFG.ac=$('cAC').value;parseAC()});
 function applyCfg(){spell=CFG.spell!==false;ac=CFG.acOn!==false;fs=CFG.fs||15;ed.style.fontSize=ed2.style.fontSize=fs+'px';
  document.documentElement.dataset.theme=THEMES[CFG.theme]?CFG.theme:'dark';buildTheme();$('lang').value=CFG.lang||'en';setLang(true);
  APP.classList.toggle('nobar',!!CFG.bar);APP.classList.toggle('noside',!!CFG.side);APP.classList.toggle('nostat',CFG.stat===false);
- parseAC();$('cAuto').value=CFG.auto;$('cTab').value=CFG.tab;$('cStat').checked=CFG.stat!==false;$('cIdle').value=CFG.idle;$('cAC').value=CFG.ac||'';$('acct').textContent='signed in as '+email;applyFlags()}
+ parseAC();$('cAuto').value=CFG.auto;$('cTab').value=CFG.tab;$('cStat').checked=CFG.stat!==false;$('cIdle').value=CFG.idle;$('cPaste').value=CFG.pm||'rich';$('cAC').value=CFG.ac||'';$('acct').textContent='signed in as '+email;applyFlags()}
 function pushCfg(){CFG.fs=fs;CFG.spell=spell;CFG.acOn=ac;CFG.lang=$('lang').value;CFG.bar=APP.classList.contains('nobar');CFG.side=APP.classList.contains('noside');CFG.theme=document.documentElement.dataset.theme||'';
  clearTimeout(cfgT);cfgT=setTimeout(()=>put([{id:'settings:'+uid,data:{cfg:CFG},t:Date.now()}]).catch(e=>st('settings not saved: '+e.message)),700)}
-function saveCfg(){CFG.auto=Math.max(200,+$('cAuto').value||600);CFG.tab=+$('cTab').value||2;CFG.stat=$('cStat').checked;CFG.idle=Math.max(0,+$('cIdle').value||0);CFG.ac=$('cAC').value;
+function saveCfg(){CFG.auto=Math.max(200,+$('cAuto').value||600);CFG.tab=+$('cTab').value||2;CFG.stat=$('cStat').checked;CFG.idle=Math.max(0,+$('cIdle').value||0);CFG.pm=$('cPaste').value;CFG.ac=$('cAC').value;
  parseAC();APP.classList.toggle('nostat',!CFG.stat);pushCfg();st('settings saved ✓')}
 function applyFlags(){ed.spellcheck=spell;$('spBtn').textContent='Spell check: '+(spell?'ON':'OFF');$('acBtn').textContent='Auto-correct: '+(ac?'ON':'OFF')}
 function toggleSpell(){spell=!spell;applyFlags();pushCfg()}
@@ -321,7 +339,7 @@ function toggleAC(){ac=!ac;applyFlags();pushCfg()}
 function setLang(quiet){const l=$('lang').value;ed.lang=l;ed.dir=['ur','ar'].includes(l)?'rtl':'ltr';if(!quiet)pushCfg()}
 $('lang').onchange=()=>setLang();
 function toggleTheme(){const r=document.documentElement,t=r.dataset.theme||'dark';r.dataset.theme=(THEMES[t]&&THEMES[t].d)?'light':'dark';applyTC();fillTC();pushCfg()}
-function size(d,q){q=q||paneOf(AE);const n=P2(q);if(!n)return;n.fs=Math.min(40,Math.max(10,(n.fs||fs)+d*2));applySize(EL(q),n);chg(EL(q))}
+function size(d,q){q=q||paneOf(AE);if(selSize(d,q))return;const n=P2(q);if(!n)return;n.fs=Math.min(40,Math.max(10,(n.fs||fs)+d*2));applySize(EL(q),n);chg(EL(q));st('nothing selected: the size of the whole note changed')}
 function togBar(){APP.classList.toggle('nobar');pushCfg()}
 function togSide(){if(matchMedia('(max-width:700px)').matches)aside.classList.toggle('open');else{APP.classList.toggle('noside');pushCfg()}}
 
@@ -342,7 +360,7 @@ function thSet(v,val){const t=curTheme();CFG.tc=CFG.tc||{};CFG.tc[t]=CFG.tc[t]||
 function thReset(){if(CFG.tc)delete CFG.tc[curTheme()];applyTC();fillTC();pushCfg()}
 
 /* ---------- panels & formatting ---------- */
-const PANELS=['pLink','pTable','pBackup','pLock','pSet','pRename','pSaveAs','pFind'];
+const PANELS=['pLink','pTable','pBackup','pLock','pSet','pRename','pSaveAs','pFind','pTbl'];
 function openPanel(id){PANELS.forEach(p=>$(p).classList.toggle('show',p===id));
  if(id==='pLink'){const s=rng?rng.toString():'';$('lt').value=s;$('lu').value='';$(s?'lu':'lt').focus()}}
 function togglePanel(id){openPanel($(id).classList.contains('show')?null:id)}
@@ -368,7 +386,7 @@ for(const x of [ed,ed2])x.addEventListener('input',e=>{
     if(rep&&(w.toLowerCase()!=='i'||w==='i')){if(w.length>1&&w[0]===w[0].toUpperCase())rep=rep[0].toUpperCase()+rep.slice(1);
      const r=document.createRange();r.setStart(n,o-1-w.length);r.setEnd(n,o);s.removeAllRanges();s.addRange(r);document.execCommand('insertText',false,rep+' ')}}}}
  (e.currentTarget===ed2?changed2:changed)()});
-for(const x of [ed,ed2])x.addEventListener('paste',e=>{e.preventDefault();const cd=e.clipboardData||window.clipboardData,html=cd.getData('text/html');if(html)document.execCommand('insertHTML',false,acHtml(clean(html)));else document.execCommand('insertText',false,acText(cd.getData('text/plain')))});
+for(const x of [ed,ed2])x.addEventListener('paste',e=>{e.preventDefault();const c=e.clipboardData||window.clipboardData,cd={html:c.getData('text/html'),text:c.getData('text/plain')},mode=plainNext?'plain':(CFG.pm==='plain'?'plain':'rich');plainNext=false;doPaste(cd,mode);LP={cd,mode,host:x};showPB()});
 for(const x of [ed,ed2])x.addEventListener('click',e=>{const a=e.target.closest('a');if(a&&(e.ctrlKey||e.metaKey))window.open(a.href,'_blank','noopener')});
 for(const x of [ed,ed2])x.addEventListener('keydown',e=>{if(e.key==='Tab'){e.preventDefault();document.execCommand('insertText',false,' '.repeat(CFG.tab))}});
 document.addEventListener('keydown',e=>{if(!(e.ctrlKey||e.metaKey))return;const k=e.key.toLowerCase();if(k==='s'){e.preventDefault();flush(true)}if(k==='f'){e.preventDefault();openFind(0)}});
@@ -573,6 +591,61 @@ $('lang2').onchange=()=>{const l=$('lang2').value;ed2.lang=l;ed2.dir=['ur','ar']
 ed.addEventListener('focusin',()=>{AE=ed;showSel()});ed2.addEventListener('focusin',()=>{AE=ed2;showSel()});
 function syncTo(a,b){if(!syncOn||syncing)return;syncing=true;b.scrollTop=a.scrollTop/Math.max(1,a.scrollHeight-a.clientHeight)*(b.scrollHeight-b.clientHeight);requestAnimationFrame(()=>syncing=false)}
 ed.addEventListener('scroll',()=>syncTo(ed,ed2));ed2.addEventListener('scroll',()=>syncTo(ed2,ed));
+/* ---------- selected text only: font and size ---------- */
+function selPx(q,px){const r=R[q];if(!r||r.collapsed)return false;const t=restoreSel(q);document.execCommand('styleWithCSS',false,false);document.execCommand('fontSize',false,'7');
+ t.querySelectorAll('font[size="7"]').forEach(f=>{f.removeAttribute('size');f.style.fontSize=px+'px'});chg(t);st('selected text: '+px+' px (the rest is unchanged)');return true}
+function selSize(d,q){const r=R[q];if(!r||r.collapsed)return false;const a=r.startContainer,el=a.nodeType===1?a:a.parentElement,c=parseFloat(getComputedStyle(el).fontSize)||fs;return selPx(q,Math.min(72,Math.max(8,Math.round(c+d*2))))}
+function selFont(v,q){const r=R[q];if(!r||r.collapsed){st('select some text first: the font only changes the selected words');return}styled('fontName',v+','+(stackFor(P2(q))||DEF),q);st('font of the selected text changed (the rest is unchanged)')}
+$('tbFont').innerHTML+=SC.flatMap(c=>c[2]).filter((f,i,a)=>a.indexOf(f)===i).map(f=>`<option value="${f}">${fname(f)}</option>`).join('');
+$('tbFont').onchange=e=>{const v=e.target.value;e.target.value='';if(v)selFont(v,paneOf(AE))};
+$('tbSize').onchange=e=>{const v=+e.target.value;e.target.value='';if(v&&!selPx(paneOf(AE),v))st('select some text first: the size only changes the selected words')};
+
+/* ---------- copy and paste: keep formatting or plain text ---------- */
+let plainNext=false,LP=null,lpT=null,copyMode='rich';
+const t2t=h=>new DOMParser().parseFromString(h||'','text/html').body.textContent;
+function doPaste(cd,mode){if(mode==='rich'&&cd.html)document.execCommand('insertHTML',false,acHtml(clean(cd.html)));else document.execCommand('insertText',false,acText(cd.text||t2t(cd.html)))}
+function showPB(){$('pasteBar').classList.add('show');clearTimeout(lpT);lpT=setTimeout(hidePB,9000)}
+function hidePB(){$('pasteBar').classList.remove('show');LP=null}
+function repaste(mode){if(!LP||LP.mode===mode)return;const h=LP.host;h.focus();document.execCommand('undo');doPaste(LP.cd,mode);LP.mode=mode;chg(h);clearTimeout(lpT);lpT=setTimeout(hidePB,6000)}
+async function menuPaste(mode){restoreSel();try{const cd={html:'',text:''};
+ if(mode==='plain'||!navigator.clipboard.read)cd.text=await navigator.clipboard.readText();
+ else for(const it of await navigator.clipboard.read()){if(it.types.includes('text/html'))cd.html=await(await it.getType('text/html')).text();if(it.types.includes('text/plain'))cd.text=await(await it.getType('text/plain')).text()}
+ const h=restoreSel();doPaste(cd,mode);LP={cd,mode,host:h};showPB()}
+ catch(e){st('the browser blocked clipboard access: press Ctrl+V (keep formatting) or Ctrl+Shift+V (plain text)')}}
+function doCopy(e,cut){const s=getSelection();if(!s.rangeCount||s.isCollapsed)return;e.preventDefault();const d=document.createElement('div');d.appendChild(s.getRangeAt(0).cloneContents());
+ e.clipboardData.setData('text/plain',s.toString());if(copyMode!=='plain')e.clipboardData.setData('text/html',d.innerHTML);if(cut){document.execCommand('delete');chg(e.currentTarget)}}
+for(const x of [ed,ed2]){x.addEventListener('copy',e=>doCopy(e,false));x.addEventListener('cut',e=>doCopy(e,true));
+ x.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.shiftKey&&e.key.toLowerCase()==='v'){plainNext=true;setTimeout(()=>plainNext=false,800)}else if(LP&&!e.ctrlKey&&!e.metaKey&&e.key.length===1)hidePB()})}
+function menuCopy(mode){const t=restoreSel();const s=getSelection();if(s.isCollapsed){st('select some text first');return}
+ if(mode==='cut'){copyMode='rich';document.execCommand('cut')}else{copyMode=mode;document.execCommand('copy');st(mode==='plain'?'copied as plain text':'copied with formatting')}copyMode='rich'}
+
+/* ---------- tables: resize with the mouse, borders, rows and columns ---------- */
+function curCell(){const q=paneOf(AE),r=R[q];if(!r)return null;const n=r.startContainer,el=n&&(n.nodeType===1?n:n.parentElement),c=el&&el.closest('td,th');return c&&EL(q).contains(c)?c:null}
+function tbGet(){const c=curCell();if(!c){st('click inside a table cell first');return null}return{c,t:c.closest('table'),q:paneOf(AE)}}
+const colIndex=c=>[...c.parentElement.children].indexOf(c);
+function freeze(t){const f=t.rows[0];[...f.cells].forEach(x=>x.style.width=Math.round(x.getBoundingClientRect().width)+'px');t.style.tableLayout='fixed';t.style.width=[...f.cells].reduce((a,x)=>a+x.getBoundingClientRect().width,0)+'px'}
+function setCol(t,i,w){[...t.rows].forEach(r=>{const x=r.cells[i];if(x)x.style.width=w+'px'});t.style.width=[...t.rows[0].cells].reduce((a,x)=>a+(parseFloat(x.style.width)||x.getBoundingClientRect().width),0)+'px'}
+function tbBorder(){const o=tbGet();if(!o)return;const w=+$('tbW').value,col=$('tbC').value;o.t.style.borderCollapse='collapse';o.t.removeAttribute('border');o.t.querySelectorAll('td,th').forEach(x=>{x.style.border=w?w+'px solid '+col:'none'});chg(EL(o.q))}
+function tbPad(){const o=tbGet();if(!o)return;o.t.querySelectorAll('td,th').forEach(x=>{x.style.padding=$('tbP').value+'px'});chg(EL(o.q))}
+function tbColW(){const o=tbGet();if(!o)return;freeze(o.t);setCol(o.t,colIndex(o.c),Math.max(20,+$('tbCW').value||150));chg(EL(o.q))}
+function tbRowH(){const o=tbGet();if(!o)return;[...o.c.parentElement.cells].forEach(x=>x.style.height=Math.max(16,+$('tbRH').value||30)+'px');chg(EL(o.q))}
+function tbEqual(){const o=tbGet();if(!o)return;const n=o.t.rows[0].cells.length;o.t.style.tableLayout='fixed';o.t.style.width='100%';[...o.t.rows].forEach(r=>[...r.cells].forEach(x=>x.style.width=(100/n)+'%'));chg(EL(o.q))}
+function tbFit(){const o=tbGet();if(!o)return;o.t.style.width='100%';o.t.style.tableLayout='auto';o.t.removeAttribute('width');o.t.querySelectorAll('td,th').forEach(x=>{x.style.width='';x.removeAttribute('width')});chg(EL(o.q))}
+function tbAdd(k){const o=tbGet();if(!o)return;const tr=o.c.parentElement;
+ if(k[0]==='r'){const n=tr.cloneNode(true);n.querySelectorAll('td,th').forEach(x=>{x.innerHTML='<br>'});tr.parentElement.insertBefore(n,k==='rowA'?tr.nextSibling:tr)}
+ else{const i=colIndex(o.c);[...o.t.rows].forEach(r=>{const x=r.cells[i];if(!x)return;const n=x.cloneNode(false);n.innerHTML='<br>';r.insertBefore(n,k==='colR'?x.nextSibling:x)})}
+ chg(EL(o.q))}
+function tbDel(k){const o=tbGet();if(!o)return;
+ if(k==='table')o.t.remove();else if(k==='row'){if(o.t.rows.length<2)o.t.remove();else o.c.parentElement.remove()}
+ else{const i=colIndex(o.c);if(o.t.rows[0].cells.length<2)o.t.remove();else[...o.t.rows].forEach(r=>{if(r.cells[i])r.cells[i].remove()})}chg(EL(o.q))}
+let RZ=null;
+function edgeAt(e,host){const c=e.target.closest&&e.target.closest('td,th');if(!c||!host.contains(c))return null;const r=c.getBoundingClientRect();if(Math.abs(e.clientX-r.right)<=5)return{c,k:'col'};if(Math.abs(e.clientY-r.bottom)<=5)return{c,k:'row'};return null}
+for(const x of [ed,ed2]){
+ x.addEventListener('pointermove',e=>{if(RZ){if(RZ.host!==x)return;if(RZ.k==='col')setCol(RZ.t,RZ.i,Math.max(24,RZ.w0+e.clientX-RZ.x0));else[...RZ.tr.cells].forEach(c=>c.style.height=Math.max(18,RZ.h0+e.clientY-RZ.y0)+'px');return}
+  const g=edgeAt(e,x);x.style.cursor=g?(g.k==='col'?'col-resize':'row-resize'):''});
+ x.addEventListener('pointerdown',e=>{if(e.button!==0)return;const g=edgeAt(e,x);if(!g)return;e.preventDefault();x.setPointerCapture(e.pointerId);const t=g.c.closest('table');
+  if(g.k==='col'){freeze(t);RZ={k:'col',t,i:colIndex(g.c),x0:e.clientX,w0:g.c.getBoundingClientRect().width,host:x}}else RZ={k:'row',tr:g.c.parentElement,y0:e.clientY,h0:g.c.getBoundingClientRect().height,host:x}});
+ const end=()=>{if(RZ&&RZ.host===x){RZ=null;chg(x)}};x.addEventListener('pointerup',end);x.addEventListener('pointercancel',end)}
 inkSize();
 </script>
 </body>
