@@ -89,6 +89,45 @@ footer{grid-column:1/-1;display:flex;gap:14px;padding:5px 12px;border-top:1px so
 #login{position:fixed;inset:0;background:var(--bg);display:flex;align-items:center;justify-content:center;z-index:100;padding:16px}
 #login .box{display:flex;flex-direction:column;gap:8px;width:min(340px,100%)}#login h1{font-size:20px;margin-bottom:6px}
 @media(max-width:700px){.app{grid-template-columns:1fr;grid-template-rows:auto auto 1fr auto}aside{display:none;max-height:35vh}aside.open{display:flex}}
+
+/* ---- minimal skin: flat, quiet, big click targets ---- */
+body{font-size:14px}
+button,select,input,textarea{border-radius:8px}
+button{background:transparent;border:1px solid transparent;color:var(--fg);padding:6px 10px;min-height:32px}
+button:hover{background:var(--sel);border-color:transparent;color:var(--fg)}
+button.act{background:var(--sel);border-color:transparent;color:var(--ac)}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--ac);outline-offset:1px}
+select,input[type=text],input[type=number],input[type=email],input[type=password],input:not([type]),textarea{border:1px solid var(--bd);background:var(--bg);padding:6px 8px;min-height:32px}
+header{padding:4px 10px;gap:6px}
+.mb>.mi>button{padding:6px 12px}
+.stat{margin-left:auto;color:var(--dim);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:45vw}
+.bar{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;max-height:none;padding:4px 8px;gap:2px;scrollbar-width:thin}
+.bar>*{flex:none}
+.bar select{border-color:transparent;background:transparent}
+.bar select:hover{background:var(--sel)}
+.sep{width:1px;height:18px;background:var(--bd);margin:0 6px;flex:none}
+.sw{display:flex;align-items:center}
+.sw input[type=color]{width:16px;height:16px;border-radius:50%;border:1px solid var(--bd);margin:0 6px 0 -4px}
+.panel{padding:8px 10px;border-bottom:1px solid var(--bd)}
+.panel button{border:1px solid var(--bd)}
+.panel button:hover{border-color:var(--ac);background:transparent;color:var(--ac)}
+.paneBar button{padding:3px 8px;min-height:28px;font-size:12px}
+.dd{border-radius:10px;padding:4px;min-width:240px}
+.dd button{width:100%;border:0;border-radius:6px;padding:8px 10px}
+.dd button:hover{background:var(--sel);color:var(--fg)}
+.dd label{display:flex;flex-direction:column;gap:4px;padding:6px 10px;color:var(--dim);font-size:12px}
+.dd label select{width:100%;border:1px solid var(--bd);background:var(--bg)}
+.dd .r2{display:flex;gap:4px}.dd .r2 button{text-align:center}
+aside .top{flex-direction:row;align-items:center}
+aside .top input{flex:1;min-width:0}
+.plus{font-size:20px;line-height:1;padding:2px 12px;border:1px solid var(--bd)}
+.n{padding:10px 12px;border-bottom:0;border-radius:8px;margin:2px 6px;width:calc(100% - 12px)}
+.n:hover{background:var(--sel)}
+.n small{margin-top:2px}
+.edt{padding:20px 32px}
+footer{border-top:0;padding:4px 14px;background:transparent}
+#pSet,#pBackup{position:fixed;z-index:80;left:50%;top:6vh;transform:translateX(-50%);width:min(760px,94vw);max-height:84vh;overflow:auto;border:1px solid var(--bd);border-radius:12px;padding:16px;gap:10px;box-shadow:0 0 0 100vmax rgba(0,0,0,.55),0 20px 60px rgba(0,0,0,.5)}
+@media(max-width:700px){.edt{padding:14px}}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari&family=Noto+Serif+Tamil&family=Noto+Serif+Telugu&family=Noto+Serif+Kannada&family=Noto+Serif+Malayalam&family=Noto+Serif+Bengali&family=Noto+Serif+Gujarati&family=Noto+Serif+Gurmukhi&display=swap" rel="stylesheet" />
 <link href="https://fonts.googleapis.com/css2?family=Hind&family=Mukta&family=Hind+Madurai&family=Mukta+Malar&family=Catamaran&family=Hind+Guntur&family=Mukta+Vaani&family=Hind+Siliguri&family=Hind+Vadodara&family=Mukta+Mahee&display=swap" rel="stylesheet" />
@@ -150,35 +189,40 @@ footer{grid-column:1/-1;display:flex;gap:14px;padding:5px 12px;border-top:1px so
    <button onclick="closeMenus();toggleSplit()">Split screen on / off</button>
   </div></div>
   <div class="mi"><button onclick="closeMenus();togglePanel('pSet')">Settings</button></div>
- </nav></header>
+ </nav><span id="st" class="stat">ready</span></header>
 
  <aside id="aside">
-  <div class="top"><button onclick="newNote()">+ new note</button><input id="q" placeholder="search titles…" oninput="renderList()" /></div>
+  <div class="top"><input id="q" placeholder="Search notes" oninput="renderList()" /><button class="plus" title="New note" onclick="newNote()">+</button></div>
   <div id="list"></div>
  </aside>
 
  <main>
   <div class="bar" id="bar">
-   <select id="blk" title="Heading"><option value="P">Normal</option><option value="H1">Heading 1</option><option value="H2">Heading 2</option><option value="H3">Heading 3</option></select>
-   <button data-c="bold" title="Bold (Ctrl+B)"><b>B</b></button>
-   <button data-c="italic" title="Italic (Ctrl+I)"><i>I</i></button>
-   <button data-c="underline" title="Underline (Ctrl+U)"><u>U</u></button>
-   <button data-c="strikeThrough" title="Strikethrough"><s>S</s></button>
-   <input type="color" id="hlc" value="#0b5a22" title="Highlight colour" onchange="toggleHighlight(true)"><button onclick="toggleHighlight()">highlight</button>
-   <input type="color" id="fgc" value="#33ff66" title="Text colour" onchange="textColor()"><button onclick="textColor()">colour</button>
-   <button data-c="insertUnorderedList">• list</button>
-   <button data-c="insertOrderedList">1. list</button>
-   <button onclick="openPanel('pLink')">link</button>
-   <button onclick="openPanel('pTable')">table</button><button onclick="togglePanel('pTbl')" title="Borders, cell sizes, add or delete rows and columns">table tools</button>
-   <button onclick="togF()" title="Choose a font for each language (for the pane you last clicked)">Aa fonts…</button><select id="tbFont" title="Font for the SELECTED text only"><option value="">font (selected text)…</option></select><select id="tbSize" title="Size for the SELECTED text only"><option value="">size (selected text)…</option><option value="10">10 px</option><option value="11">11 px</option><option value="12">12 px</option><option value="13">13 px</option><option value="14">14 px</option><option value="16">16 px</option><option value="18">18 px</option><option value="20">20 px</option><option value="24">24 px</option><option value="28">28 px</option><option value="32">32 px</option><option value="40">40 px</option><option value="48">48 px</option></select><button onclick="toggleSplit()" title="Show two notes side by side">⇆ split</button>
-   <button onclick="size(-1)">A−</button><button onclick="size(1)">A+</button>
-   <button id="inkBtn" onclick="toggleInk()" title="Draw on the page itself with mouse, pen or finger">✏ ink: off</button>
+   <select id="blk" title="Heading style"><option value="P">Normal</option><option value="H1">Heading 1</option><option value="H2">Heading 2</option><option value="H3">Heading 3</option></select>
+   <span class="sep"></span>
+   <button data-c="bold" title="Bold (Ctrl+B)"><b>B</b></button><button data-c="italic" title="Italic (Ctrl+I)"><i>I</i></button><button data-c="underline" title="Underline (Ctrl+U)"><u>U</u></button><button data-c="strikeThrough" title="Strikethrough"><s>S</s></button>
+   <span class="sep"></span>
+   <button data-c="insertUnorderedList" title="Bulleted list">• List</button><button data-c="insertOrderedList" title="Numbered list">1. List</button>
+   <span class="sep"></span>
+   <button onclick="openPanel('pLink')" title="Insert a link">Link</button><button onclick="openPanel('pTable')" title="Insert a table">Table</button><button id="tbTools" style="display:none" onclick="togglePanel('pTbl')" title="Borders, cell sizes, rows and columns">Table tools</button>
+   <span class="sep"></span>
+   <span class="sw"><button onclick="toggleHighlight()" title="Highlight the selected text (click again to remove)">Highlight</button><input type="color" id="hlc" value="#0b5a22" title="Highlight colour" onchange="toggleHighlight(true)"></span>
+   <span class="sw"><button onclick="textColor()" title="Colour the selected text">Colour</button><input type="color" id="fgc" value="#33ff66" title="Text colour" onchange="textColor()"></span>
+   <span class="sep"></span>
+   <div class="mi"><button onclick="menu(this)" title="Font, size and language">Text ▾</button><div class="dd tdd">
+    <label>Font for the selected text<select id="tbFont"><option value="">choose…</option></select></label>
+    <label>Size for the selected text<select id="tbSize"><option value="">choose…</option><option value="10">10 px</option><option value="11">11 px</option><option value="12">12 px</option><option value="13">13 px</option><option value="14">14 px</option><option value="16">16 px</option><option value="18">18 px</option><option value="20">20 px</option><option value="24">24 px</option><option value="28">28 px</option><option value="32">32 px</option><option value="40">40 px</option><option value="48">48 px</option></select></label>
+    <div class="r2"><button onclick="size(-1)">A− smaller</button><button onclick="size(1)">A+ bigger</button></div>
+    <button onclick="closeMenus();togF()">Fonts for each language…</button>
+    <label>Spell-check language<select id="lang"></select></label>
+   </div></div>
+   <button id="inkBtn" onclick="toggleInk()" title="Draw on the page with mouse, pen or finger">Draw</button>
    <span id="inkTools" style="display:none">
     <button id="tpen" class="act" onclick="setTool('pen')">pen</button><button id="tmarker" onclick="setTool('marker')">marker</button><button id="teraser" onclick="setTool('eraser')">eraser</button>
     <input type="color" id="inkCol" value="#ff5555" title="Ink colour"><input type="range" id="inkW" min="1" max="12" value="3" title="Pen size" style="width:80px">
     <button onclick="inkUndo()">undo</button><button id="inkClr" onclick="inkClear()">clear ink</button>
    </span>
-   <select id="lang" title="Spell-check language"></select>
+   <button onclick="toggleSplit()" title="Show two notes side by side">Split</button>
   </div>
 
   <div class="panel" id="pLink"><input id="lt" placeholder="display text" /><input id="lu" placeholder="https://example.com" style="flex:1;min-width:160px" /><button onclick="doLink()">insert</button><button onclick="openPanel()">cancel</button></div>
@@ -235,7 +279,7 @@ footer{grid-column:1/-1;display:flex;gap:14px;padding:5px 12px;border-top:1px so
   </div>
  </div>
  </main>
- <footer><span id="st">ready</span><span id="wc">0 words</span><span>Ctrl+S saves · Ctrl+F finds · Ctrl+click opens a link</span></footer>
+ <footer><span id="wc">0 words</span><span>Ctrl+S saves · Ctrl+F finds</span></footer>
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
@@ -364,7 +408,7 @@ const PANELS=['pLink','pTable','pBackup','pLock','pSet','pRename','pSaveAs','pFi
 function openPanel(id){PANELS.forEach(p=>$(p).classList.toggle('show',p===id));
  if(id==='pLink'){const s=rng?rng.toString():'';$('lt').value=s;$('lu').value='';$(s?'lu':'lt').focus()}}
 function togglePanel(id){openPanel($(id).classList.contains('show')?null:id)}
-document.addEventListener('selectionchange',()=>{const s=getSelection();if(!s.rangeCount)return;const a=s.anchorNode,q=ed.contains(a)?1:ed2.contains(a)?2:0;if(q){R[q]=s.getRangeAt(0).cloneRange();rng=R[q]}showSel()});
+document.addEventListener('selectionchange',()=>{const s=getSelection();if(!s.rangeCount)return;const a=s.anchorNode,q=ed.contains(a)?1:ed2.contains(a)?2:0;if(q){R[q]=s.getRangeAt(0).cloneRange();rng=R[q]}showSel();tbBtn()});
 function restoreSel(q){q=q||paneOf(AE);const t=EL(q),r=R[q];t.focus();if(r){const s=getSelection();s.removeAllRanges();s.addRange(r.cloneRange())}return t}
 function cmd(c,v){const t=restoreSel();document.execCommand(c,false,v||null);chg(t)}
 function styled(c,v,q){const t=restoreSel(q);document.execCommand('styleWithCSS',false,true);document.execCommand(c,false,v);document.execCommand('styleWithCSS',false,false);chg(t)}
@@ -426,8 +470,11 @@ setInterval(()=>{if(CFG.idle>0&&Date.now()-lastAct>CFG.idle*60000&&Object.keys(K
 
 /* ---------- menus ---------- */
 function closeMenus(){document.querySelectorAll('.dd.show').forEach(d=>d.classList.remove('show'))}
-function menu(b){const d=b.nextElementSibling,on=d.classList.contains('show');closeMenus();if(!on)d.classList.add('show')}
-document.addEventListener('click',e=>{if(!e.target.closest('.mi')&&!e.target.closest('.rm'))closeMenus()});
+function menu(b){const d=b.nextElementSibling,on=d.classList.contains('show');closeMenus();if(on)return;d.classList.add('show');if(b.closest('#bar')){const r=b.getBoundingClientRect();d.style.position='fixed';d.style.left=Math.max(4,Math.min(r.left,innerWidth-d.offsetWidth-4))+'px';d.style.top=(r.bottom+2)+'px'}}
+document.addEventListener('click',e=>{if(!e.target.closest('.mi')&&!e.target.closest('.rm'))closeMenus();
+ if(!e.target.closest('#pSet,#pBackup,[onclick*="pSet"],[onclick*="pBackup"]')){if($('pSet').classList.contains('show')||$('pBackup').classList.contains('show'))openPanel()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeMenus();if(!inkOn&&!$('pLock').classList.contains('show'))openPanel();hidePB()}});
+function tbBtn(){const b=$('tbTools'),s=getSelection(),n=s.anchorNode,el=n&&(n.nodeType===1?n:n.parentElement);b.style.display=(el&&el.closest&&el.closest('.edt td,.edt th'))?'':'none'}
 const RM=document.createElement('div');RM.className='dd rm';document.body.appendChild(RM);
 function rowMenu(btn){const n=cur;RM.innerHTML='';
  const it=(t,f)=>{const b=document.createElement('button');b.textContent=t;b.onclick=e=>{e.stopPropagation();f(b)};RM.appendChild(b)};
@@ -528,7 +575,7 @@ inkCv.addEventListener('wheel',e=>{ed.scrollBy(e.deltaX,e.deltaY);e.preventDefau
 ed.addEventListener('scroll',inkDraw);
 new ResizeObserver(inkSize).observe($('edw'));
 function toggleInk(){if(cur&&cur.locked&&!KEYS[cur.id])return;inkOn=!inkOn;inkCv.style.pointerEvents=inkOn?'auto':'none';inkCv.style.touchAction=inkOn?'none':'auto';
- $('edw').classList.toggle('inking',inkOn);$('inkBtn').textContent=inkOn?'✏ ink: ON':'✏ ink: off';$('inkBtn').classList.toggle('act',inkOn);$('inkTools').style.display=inkOn?'contents':'none';
+ $('edw').classList.toggle('inking',inkOn);$('inkBtn').textContent=inkOn?'Draw: on':'Draw';$('inkBtn').classList.toggle('act',inkOn);$('inkTools').style.display=inkOn?'contents':'none';
  st(inkOn?'ink mode: draw anywhere on the page. Esc to go back to typing':'typing mode')}
 function inkUndo(){if(INK.length){INK.pop();inkDraw();changed()}}
 function inkClear(){const b=$('inkClr');if(!inkArm){inkArm=1;b.textContent='sure?';setTimeout(()=>{inkArm=0;b.textContent='clear ink'},3000);return}
