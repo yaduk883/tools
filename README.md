@@ -1,2 +1,2 @@
-# Chess
-Web based Chess Game Using Html
+# Notedpad
+Web based tool
