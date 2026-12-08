@@ -19,6 +19,8 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>Notepad</title>
+<script>(function(){function show(m,l){if(/ResizeObserver/.test(m))return;var d=document.getElementById('fatal');if(!d){d=document.createElement('div');d.id='fatal';d.style.cssText='position:fixed;left:0;right:0;top:0;z-index:999;background:#a00;color:#fff;padding:8px 12px;font:13px monospace';(document.body||document.documentElement).appendChild(d)}d.textContent='Something went wrong: '+m+(l?' (line '+l+')':'')+'. Reload with Ctrl+Shift+R. Your saved notes are safe in Supabase.'}
+addEventListener('error',function(e){show(e.message||'unknown error',e.lineno)});addEventListener('unhandledrejection',function(e){show(String(e.reason&&e.reason.message||e.reason))})})();</script>
 <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;700&family=VT323&family=Noto+Sans+Devanagari&family=Noto+Sans+Tamil&family=Noto+Sans+Telugu&family=Noto+Sans+Kannada&family=Noto+Sans+Malayalam&family=Noto+Sans+Bengali&family=Noto+Sans+Gujarati&family=Noto+Sans+Gurmukhi&display=swap" rel="stylesheet" />
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -49,14 +51,15 @@
 :root[data-theme="lavender"]{--bg:#F5F1FA;--bg2:#FFFFFF;--fg:#30283C;--dim:#7b7484;--bd:#d6d4d8;--ac:#9275C9;--sel:#e0d8f0;--selbg:#9275C9;--selfg:#000000;color-scheme:light}
 :root[data-theme="nord"]{--bg:#2E3440;--bg2:#3B4252;--fg:#ECEFF4;--dim:#a4a8b0;--bd:#5e6572;--ac:#88C0D0;--sel:#516575;--selbg:#88C0D0;--selfg:#000000;color-scheme:dark}
 html,body{height:100%}body{background:var(--bg);color:var(--fg);font:13px var(--ui)}
-.app{height:100%;display:grid;grid-template-columns:230px 1fr;grid-template-rows:auto 1fr auto}
+.app{height:100%;min-height:360px;display:grid;grid-template-columns:230px 1fr;grid-template-rows:auto minmax(0,1fr) auto}
+header{grid-area:1/1/2/-1;position:sticky;top:0;z-index:50}aside{grid-area:2/1}main{grid-area:2/2}footer{grid-area:3/1/4/-1}
 header{grid-column:1/-1;display:flex;align-items:center;gap:8px;padding:6px 10px;border-bottom:1px solid var(--bd);background:var(--bg2)}
 aside{border-right:1px solid var(--bd);display:flex;flex-direction:column;min-height:0;background:var(--bg2)}
 aside .top{padding:8px;display:flex;flex-direction:column;gap:6px}
 #list{overflow-y:auto;flex:1}
 .n{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--bd);color:var(--fg);padding:8px 10px;font:inherit;cursor:pointer;border-radius:0}
 .n small{display:block;color:var(--dim);font-size:11px}.n.on{background:var(--sel)}
-main{display:flex;flex-direction:column;min-width:0}
+main{display:flex;flex-direction:column;min-width:0;min-height:0;overflow:hidden}
 .bar{display:flex;flex-wrap:wrap;gap:5px;padding:7px;border-bottom:1px solid var(--bd);align-items:center;max-height:28vh;overflow-y:auto}
 button,select,input,textarea{font:inherit;background:var(--bg);color:var(--fg);border:1px solid var(--bd);border-radius:4px;padding:5px 8px}
 button{cursor:pointer}button:hover,button.act{border-color:var(--ac);color:var(--ac)}
@@ -79,7 +82,7 @@ footer{grid-column:1/-1;display:flex;gap:14px;padding:5px 12px;border-top:1px so
 .paneBar{display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:5px 7px;border-bottom:1px solid var(--bd);background:var(--bg2);max-height:20vh;overflow:auto}.paneBar select{max-width:200px}.p1bar{display:none}.split.on .p1bar{display:flex}.ptitle{max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ps{color:var(--dim);font-size:11px}.fpanel{max-height:40vh;overflow:auto}
 ::highlight(pane1),::highlight(pane2){background:var(--selbg);color:var(--selfg)}
 @media(max-width:700px){.split{flex-direction:column}.pane2{border-left:0;border-top:1px solid var(--bd)}}
-.app.noside{grid-template-columns:1fr}.app.noside aside:not(.open){display:none}.nobar #bar{display:none}.nostat footer{display:none}
+.app.noside{grid-template-columns:1fr}.app.noside main{grid-column:1}.app.noside aside:not(.open){display:none}.nobar #bar{display:none}.nostat footer{display:none}
 @media(max-width:700px){footer span:last-child{display:none}}
 #pasteBar{position:fixed;right:12px;bottom:44px;z-index:70;display:none;gap:6px;align-items:center;background:var(--bg2);border:1px solid var(--bd);padding:6px 8px;border-radius:6px;box-shadow:0 4px 14px rgba(0,0,0,.45)}#pasteBar.show{display:flex}
 .mb{display:flex;gap:2px;flex-wrap:wrap}.mi{position:relative}.mb>.mi>button{border-color:transparent;background:none}.mb>.mi>button:hover{border-color:var(--ac)}
@@ -88,7 +91,7 @@ footer{grid-column:1/-1;display:flex;gap:14px;padding:5px 12px;border-top:1px so
 .dd hr{border:0;border-top:1px solid var(--bd)}.dd .k{float:right;color:var(--dim);margin-left:18px}
 #login{position:fixed;inset:0;background:var(--bg);display:flex;align-items:center;justify-content:center;z-index:100;padding:16px}
 #login .box{display:flex;flex-direction:column;gap:8px;width:min(340px,100%)}#login h1{font-size:20px;margin-bottom:6px}
-@media(max-width:700px){.app{grid-template-columns:1fr;grid-template-rows:auto auto 1fr auto}aside{display:none;max-height:35vh}aside.open{display:flex}}
+@media(max-width:700px){.app{grid-template-columns:1fr;grid-template-rows:auto auto minmax(0,1fr) auto}aside{grid-area:2/1;display:none;max-height:35vh}aside.open{display:flex}main{grid-area:3/1}.app.noside main{grid-column:1}footer{grid-area:4/1}}
 
 /* ---- minimal skin: flat, quiet, big click targets ---- */
 body{font-size:14px}
@@ -127,7 +130,7 @@ aside .top input{flex:1;min-width:0}
 .edt{padding:20px 32px}
 footer{border-top:0;padding:4px 14px;background:transparent}
 #pSet,#pBackup{position:fixed;z-index:80;left:50%;top:6vh;transform:translateX(-50%);width:min(760px,94vw);max-height:84vh;overflow:auto;border:1px solid var(--bd);border-radius:12px;padding:16px;gap:10px;box-shadow:0 0 0 100vmax rgba(0,0,0,.55),0 20px 60px rgba(0,0,0,.5)}
-@media(max-width:700px){.edt{padding:14px}}
+@media(max-width:700px){.edt{padding:14px}.mb{flex-wrap:nowrap}.mb>.mi>button{padding:6px 8px}.stat{max-width:64px}header{gap:2px}}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari&family=Noto+Serif+Tamil&family=Noto+Serif+Telugu&family=Noto+Serif+Kannada&family=Noto+Serif+Malayalam&family=Noto+Serif+Bengali&family=Noto+Serif+Gujarati&family=Noto+Serif+Gurmukhi&display=swap" rel="stylesheet" />
 <link href="https://fonts.googleapis.com/css2?family=Hind&family=Mukta&family=Hind+Madurai&family=Mukta+Malar&family=Catamaran&family=Hind+Guntur&family=Mukta+Vaani&family=Hind+Siliguri&family=Hind+Vadodara&family=Mukta+Mahee&display=swap" rel="stylesheet" />
@@ -135,7 +138,7 @@ footer{border-top:0;padding:4px 14px;background:transparent}
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono&family=Inter&family=Lora&family=Noto+Sans+Arabic&family=Noto+Naskh+Arabic&family=Amiri&display=swap" rel="stylesheet" />
 </head>
 <body>
-<div id="pasteBar"><span>Pasted. Keep it as:</span><button onclick="repaste('rich')">source formatting</button><button onclick="repaste('plain')">plain text</button><button onclick="hidePB()">×</button></div>
+<div id="pasteBar"><span>Pasted. Keep it as:</span><button onclick="repaste('rich')">source formatting</button><button onclick="repaste('plain')">plain text</button><button onclick="repaste('noenter')" title="Join all lines into one, without Enter between them">no enter</button><button onclick="hidePB()">×</button></div>
 <div id="login">
  <div class="box">
   <h1>Notepad</h1>
@@ -168,8 +171,10 @@ footer{border-top:0;padding:4px 14px;background:transparent}
    <button onclick="closeMenus();menuCopy('cut')">Cut</button>
    <button onclick="closeMenus();menuCopy('rich')">Copy (keep formatting)</button>
    <button onclick="closeMenus();menuCopy('plain')">Copy as plain text</button>
+   <button onclick="closeMenus();menuCopy('noenter')">Copy (no enter)</button>
    <button onclick="closeMenus();menuPaste('rich')">Paste (keep formatting)<span class="k">Ctrl+V</span></button>
-   <button onclick="closeMenus();menuPaste('plain')">Paste as plain text<span class="k">Ctrl+Shift+V</span></button><hr>
+   <button onclick="closeMenus();menuPaste('plain')">Paste as plain text<span class="k">Ctrl+Shift+V</span></button>
+   <button onclick="closeMenus();menuPaste('noenter')">Paste (no enter)</button><hr>
    <button onclick="closeMenus();AE.focus();document.execCommand('selectAll')">Select all</button><hr>
    <button onclick="closeMenus();openFind(0)">Find…<span class="k">Ctrl+F</span></button>
    <button onclick="closeMenus();openFind(1)">Find and replace…</button><hr>
@@ -249,7 +254,7 @@ footer{border-top:0;padding:4px 14px;background:transparent}
    <label>autosave delay (ms) <input type="number" id="cAuto" min="200" max="10000" step="100" style="width:90px"></label>
    <label>Tab key inserts <select id="cTab"><option value="2">2 spaces</option><option value="4">4 spaces</option><option value="8">8 spaces</option></select></label>
    <label><input type="checkbox" id="cStat"> show status bar</label>
-   <label>Ctrl+V pastes <select id="cPaste"><option value="rich">keep formatting</option><option value="plain">plain text only</option></select></label>
+   <label>Ctrl+V pastes <select id="cPaste"><option value="rich">keep formatting</option><option value="plain">plain text only</option><option value="noenter">no enter (lines joined)</option></select></label>
    <label>auto-lock locked notes after <input type="number" id="cIdle" min="0" max="240" style="width:70px"> min idle (0 = never)</label>
    <div class="sec">Theme · 26 built in. Pick one, then change any colour (saved to your account)</div>
    <select id="thSel" onchange="setTheme(this.value)"></select><button onclick="thReset()">reset this theme</button>
@@ -287,7 +292,7 @@ footer{border-top:0;padding:4px 14px;background:transparent}
 /* NOTHING is kept in the browser: no localStorage, sessionStorage, IndexedDB or cookies. Everything lives in Supabase. */
 const URLB='https://hzmellvadxmlfvxlyolb.supabase.co',KEY='sb_publishable__ucEOIATPG3LAhGLgS0WVA_8v-4ZByq';
 const $=id=>document.getElementById(id),ed=$('ed'),ed2=$('ed2'),aside=$('aside'),APP=$('app'),st=m=>$('st').textContent=m;
-let cur2=null,dirty2=false,timer2=null,AE=ed,syncOn=false,syncing=false,tok=null,rtok=null,uid=null,email='',rt=null,notes=[],cur=null,timer=null,dirty=false,saveQ=Promise.resolve(),delArm=0,rng=null,NM='',cfgT=null,fi=-1,spell=true,ac=true,fs=15;
+const RETRY=new Set();let cur2=null,dirty2=false,timer2=null,AE=ed,syncOn=false,syncing=false,tok=null,rtok=null,uid=null,email='',rt=null,notes=[],cur=null,timer=null,dirty=false,saveQ=Promise.resolve(),delArm=0,rng=null,NM='',cfgT=null,fi=-1,spell=true,ac=true,fs=15;
 const KEYS={},R={1:null,2:null};
 let CFG={auto:600,tab:2,stat:true,idle:10,ac:'',theme:'dark',bar:false,side:false,fs:15,spell:true,acOn:true,lang:'en'},CUSTOM={};
 const LANGS=[['en','English'],['hi','Hindi'],['mr','Marathi'],['ta','Tamil'],['te','Telugu'],['kn','Kannada'],['ml','Malayalam'],['bn','Bengali'],['gu','Gujarati'],['pa','Punjabi'],['ur','Urdu'],['ar','Arabic'],['fr','French'],['de','German'],['es','Spanish'],['ja','Japanese'],['zh','Chinese']];
@@ -314,7 +319,7 @@ function put(rows){saveQ=saveQ.catch(()=>{}).then(()=>api('/rest/v1/notes?on_con
 const save1=n=>put([{id:n.id,data:n,t:n.t}]);
 async function start(){
  try{const rows=await api('/rest/v1/notes?select=id,data&order=t.desc&limit=2000');
-  notes=[];rows.forEach(r=>{if(r.id==='settings:'+uid)Object.assign(CFG,(r.data||{}).cfg||{});else if(r.data&&r.data.id)notes.push(r.data)});
+  notes=[];rows.forEach(r=>{if(r.id==='settings:'+uid)Object.assign(CFG,(r.data||{}).cfg||{});else if(r.data&&r.data.id)notes.push({html:'',t:r.t||0,...r.data})});
   $('login').style.display='none';applyCfg();if(!notes.length)notes.push(mk());cur=notes[0];await show()}
  catch(e){$('login').style.display='flex';$('lmsg').textContent=e.message+(/notes/.test(e.message)?' (run the SQL setup from the top of this file first)':'')}}
 async function signOut(){await flush();await flush2();tok=rtok=null;location.reload()}
@@ -325,12 +330,12 @@ async function flush(force){if(!cur||!tok)return;clearTimeout(timer);const n=cur
  if(!force&&!dirty)return;
  if(n.locked){const k=KEYS[n.id];if(!k)return;await enc(n,h,k,INK);delete n.ink}else{n.html=h;if(INK.length)n.ink=INK;else delete n.ink}
  n.t=Date.now();dirty=false;st('saving…');
- try{await save1(n);st('saved to Supabase ✓');ps(1,'saved ✓ '+tm())}catch(e){dirty=true;st('SAVE FAILED: '+e.message);ps(1,'SAVE FAILED')}renderList()}
+ try{await save1(n);st('saved to Supabase ✓');ps(1,'saved ✓ '+tm())}catch(e){if(cur===n)dirty=true;RETRY.add(n);st('SAVE FAILED, will retry: '+e.message);ps(1,'SAVE FAILED')}renderList()}
 function changed(){dirty=true;st('typing…');ps(1,'unsaved…');count();clearTimeout(timer);timer=setTimeout(flush,CFG.auto)}
 function count(){const t=ed.innerText.trim();$('wc').textContent=(t?t.split(/\s+/).length:0)+' words · '+t.length+' chars'}
-function plain(n){return n.locked?'':new DOMParser().parseFromString(n.html,'text/html').body.textContent}
+function plain(n){return n.locked?'':new DOMParser().parseFromString(n.html||'','text/html').body.textContent}
 function title(n){if(n.name)return(n.locked?'🔒 ':'')+n.name;if(n.locked)return '🔒 Locked note';
- const t=new DOMParser().parseFromString(n.html.replace(/<(br|\/p|\/div|\/h\d|\/li|\/tr)[^>]*>/gi,'\n'),'text/html').body.textContent;
+ const t=new DOMParser().parseFromString((n.html||'').replace(/<(br|\/p|\/div|\/h\d|\/li|\/tr)[^>]*>/gi,'\n'),'text/html').body.textContent;
  const l=t.split('\n').map(s=>s.trim()).find(Boolean);return l?l.slice(0,36):'Untitled'}
 function renderList(){const q=$('q').value.toLowerCase(),L=$('list');L.innerHTML='';
  [...notes].sort((a,b)=>b.t-a.t).forEach(n=>{const tl=title(n);if(q&&!(tl+' '+plain(n)).toLowerCase().includes(q))return;
@@ -347,7 +352,7 @@ function clean(h){const d=new DOMParser().parseFromString(h,'text/html');
  return d.body.innerHTML}
 async function show(){if(cur2&&(cur===cur2||!notes.includes(cur2)))closeSplit();const n=cur;INK=!n.locked&&Array.isArray(n.ink)?JSON.parse(JSON.stringify(n.ink)):[];applyFonts(ed,n);applySize(ed,n);
  if(n.locked&&!KEYS[n.id]){ed.innerHTML='';ed.contentEditable=false;$('pLock').dataset.mode='unlock';$('pw2').style.display='none';$('pwGo').textContent='unlock';$('pwMsg').textContent='';$('pw').value='';openPanel('pLock')}
- else{ed.contentEditable=true;try{ed.innerHTML=clean(n.locked?await dec(n,KEYS[n.id]):n.html)}catch(e){ed.innerHTML=''}if($('pLock').dataset.mode==='unlock')$('pLock').classList.remove('show')}
+ else{ed.contentEditable=true;try{ed.innerHTML=clean(n.locked?await dec(n,KEYS[n.id]):(n.html||''))}catch(e){ed.innerHTML=''}if($('pLock').dataset.mode==='unlock')$('pLock').classList.remove('show')}
  renderList();count();inkDraw();st('ready')}
 function newNote(){flush();cur=mk();notes.push(cur);dirty=false;show();ed.focus();aside.classList.remove('open')}
 async function delNote(){const n=cur;
@@ -430,11 +435,11 @@ for(const x of [ed,ed2])x.addEventListener('input',e=>{
     if(rep&&(w.toLowerCase()!=='i'||w==='i')){if(w.length>1&&w[0]===w[0].toUpperCase())rep=rep[0].toUpperCase()+rep.slice(1);
      const r=document.createRange();r.setStart(n,o-1-w.length);r.setEnd(n,o);s.removeAllRanges();s.addRange(r);document.execCommand('insertText',false,rep+' ')}}}}
  (e.currentTarget===ed2?changed2:changed)()});
-for(const x of [ed,ed2])x.addEventListener('paste',e=>{e.preventDefault();const c=e.clipboardData||window.clipboardData,cd={html:c.getData('text/html'),text:c.getData('text/plain')},mode=plainNext?'plain':(CFG.pm==='plain'?'plain':'rich');plainNext=false;doPaste(cd,mode);LP={cd,mode,host:x};showPB()});
+for(const x of [ed,ed2])x.addEventListener('paste',e=>{e.preventDefault();const c=e.clipboardData||window.clipboardData,cd={html:c.getData('text/html'),text:c.getData('text/plain')},mode=plainNext?'plain':(CFG.pm==='plain'||CFG.pm==='noenter'?CFG.pm:'rich');plainNext=false;doPaste(cd,mode);LP={cd,mode,host:x};showPB()});
 for(const x of [ed,ed2])x.addEventListener('click',e=>{const a=e.target.closest('a');if(a&&(e.ctrlKey||e.metaKey))window.open(a.href,'_blank','noopener')});
 for(const x of [ed,ed2])x.addEventListener('keydown',e=>{if(e.key==='Tab'){e.preventDefault();document.execCommand('insertText',false,' '.repeat(CFG.tab))}});
 document.addEventListener('keydown',e=>{if(!(e.ctrlKey||e.metaKey))return;const k=e.key.toLowerCase();if(k==='s'){e.preventDefault();flush(true)}if(k==='f'){e.preventDefault();openFind(0)}});
-window.addEventListener('beforeunload',e=>{if(dirty||dirty2){e.preventDefault();e.returnValue=''}});
+window.addEventListener('beforeunload',e=>{if(dirty||dirty2||RETRY.size){e.preventDefault();e.returnValue=''}});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){flush();flush2()}});
 
 /* ---------- find / replace ---------- */
@@ -465,6 +470,7 @@ async function lockGo(){const p=$('pw').value,m=$('pwMsg');
   try{await save1(cur);st('note locked and saved 🔒')}catch(e){st('SAVE FAILED: '+e.message)}}
  else{try{const k=await derive(p,unb(cur.salt)),h=await dec(cur,k);KEYS[cur.id]=k;ed.contentEditable=true;ed.innerHTML=clean(h);openPanel();count();inkDraw()}catch(e){m.textContent='wrong password'}}}
 async function relockAll(){await flush();for(const k in KEYS)delete KEYS[k];if(cur&&cur.locked)show();st('locked 🔒')}
+setInterval(async()=>{for(const n of [...RETRY]){try{await save1(n);RETRY.delete(n);st('saved to Supabase ✓ (retry)')}catch(e){}}},8000);
 let lastAct=Date.now();['keydown','pointerdown','mousemove'].forEach(t=>document.addEventListener(t,()=>lastAct=Date.now(),{passive:true}));
 setInterval(()=>{if(CFG.idle>0&&Date.now()-lastAct>CFG.idle*60000&&Object.keys(KEYS).length)relockAll()},15000);
 
@@ -500,10 +506,11 @@ async function openFile(f){if(f.size>2000000){st(f.name+' is over 2 MB');return}
  const h=/^html?$/.test(x)?clean(t):/^(md|markdown)$/.test(x)?mdToHtml(t):txtToHtml(t);
  await flush();const n=mk();n.html=h;n.name=f.name;notes.push(n);cur=n;dirty=false;await show();try{await save1(n);st('opened and saved '+f.name)}catch(e){st('SAVE FAILED: '+e.message)}}
 $('openIn').onchange=async e=>{for(const f of e.target.files)await openFile(f);e.target.value=''};
-ed.addEventListener('dragover',e=>{if(e.dataTransfer.types.includes('Files'))e.preventDefault()});
-ed.addEventListener('drop',async e=>{if(e.dataTransfer.files.length){e.preventDefault();for(const f of e.dataTransfer.files)await openFile(f)}});
+for(const x of [ed,ed2])x.addEventListener('dragover',e=>{if(e.dataTransfer.types.includes('Files'))e.preventDefault()});
+for(const x of [ed,ed2])x.addEventListener('drop',async e=>{if(e.dataTransfer.files.length){e.preventDefault();for(const f of e.dataTransfer.files)await openFile(f)}});
 function saveFile(name,data,type){const a=document.createElement('a'),u=URL.createObjectURL(data instanceof Blob?data:new Blob([data],{type}));a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),4000);st('exported '+name+' ✓')}
-function fullHtml(){return '<!DOCTYPE html><html><head><meta charset="utf-8"><title>'+title(cur).replace(/</g,'')+'</title><style>body{font-family:system-ui,"Noto Sans Devanagari",sans-serif;max-width:800px;margin:2em auto;line-height:1.6;color:#111}table{border-collapse:collapse}td{border:1px solid #888;padding:4px 8px}img{max-width:100%}</style></head><body>'+ed.innerHTML+'</body></html>'}
+let XE=null,XN=null;
+function fullHtml(){return '<!DOCTYPE html><html><head><meta charset="utf-8"><title>'+title(XN||cur).replace(/</g,'')+'</title><style>body{font-family:system-ui,"Noto Sans Devanagari",sans-serif;max-width:800px;margin:2em auto;line-height:1.6;color:#111}table{border-collapse:collapse}td{border:1px solid #888;padding:4px 8px}img{max-width:100%}</style></head><body>'+(XE||ed).innerHTML+'</body></html>'}
 function md(n){if(n.nodeType===3)return n.textContent.replace(/\u00a0/g,' ');if(n.nodeType!==1)return '';const k=()=>[...n.childNodes].map(md).join('');
  switch(n.tagName){case 'B':case 'STRONG':return '**'+k()+'**';case 'I':case 'EM':return '*'+k()+'*';case 'S':case 'STRIKE':return '~~'+k()+'~~';case 'U':return '<u>'+k()+'</u>';
  case 'A':return '['+k()+']('+n.getAttribute('href')+')';case 'BR':return '\n';case 'IMG':return '[drawing]';
@@ -520,7 +527,7 @@ const X=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 function P(list,pre,sz,bd){const o=[];if(pre)o.push({t:pre});list.forEach(c=>runs(c,bd?{b:1}:{},o));
  return '<w:p>'+o.map(r=>r.br?'<w:r><w:br/></w:r>':'<w:r><w:rPr>'+(r.b?'<w:b/>':'')+(r.i?'<w:i/>':'')+(r.s?'<w:strike/>':'')+(r.c?'<w:color w:val="'+r.c+'"/>':'')+(sz?'<w:sz w:val="'+sz+'"/>':'')+(r.u?'<w:u w:val="single"/>':'')+'</w:rPr><w:t xml:space="preserve">'+X(r.t)+'</w:t></w:r>').join('')+'</w:p>'}
 async function toDocx(){if(!window.JSZip)throw new Error('Word library not loaded');let b='',loose=[];const fl=()=>{if(loose.length){b+=P(loose);loose=[]}};
- ed.childNodes.forEach(n=>{const T=n.tagName;
+ (XE||ed).childNodes.forEach(n=>{const T=n.tagName;
   if(T==='H1'||T==='H2'||T==='H3'){fl();b+=P([...n.childNodes],'',{H1:40,H2:32,H3:28}[T],1)}
   else if(T==='P'||T==='DIV'){fl();b+=P([...n.childNodes])}
   else if(T==='UL'||T==='OL'){fl();[...n.children].forEach((li,i)=>b+=P([...li.childNodes],T==='UL'?'• ':(i+1)+'. '))}
@@ -534,10 +541,10 @@ async function toDocx(){if(!window.JSZip)throw new Error('Word library not loade
 function printPdf(){try{const f=document.createElement('iframe');f.style.cssText='position:fixed;width:0;height:0;border:0';document.body.appendChild(f);
  f.contentDocument.open();f.contentDocument.write(fullHtml());f.contentDocument.close();
  setTimeout(()=>{try{f.contentWindow.focus();f.contentWindow.print()}catch(e){st('print blocked: export .html and print it')}},400)}catch(e){st('print blocked: export .html and print it')}}
-async function exp(f){if(cur.locked&&!KEYS[cur.id])return;
- const base=(NM||title(cur).replace(/^🔒 /,'')).replace(/[\\/:*?"<>|]+/g,'').trim().slice(0,40)||'note';
- try{if(f==='txt')saveFile(base+'.txt',ed.innerText,'text/plain');
-  else if(f==='md')saveFile(base+'.md',[...ed.childNodes].map(md).join('').replace(/\n{3,}/g,'\n\n').trim()+'\n','text/markdown');
+async function exp(f){const q=paneOf(AE);XE=EL(q);XN=P2(q)||cur;if(XN.locked&&!KEYS[XN.id])return;
+ const base=(NM||title(XN).replace(/^🔒 /,'')).replace(/[\\/:*?"<>|]+/g,'').trim().slice(0,40)||'note';
+ try{if(f==='txt')saveFile(base+'.txt',XE.innerText,'text/plain');
+  else if(f==='md')saveFile(base+'.md',[...XE.childNodes].map(md).join('').replace(/\n{3,}/g,'\n\n').trim()+'\n','text/markdown');
   else if(f==='html')saveFile(base+'.html',fullHtml(),'text/html');
   else if(f==='docx')saveFile(base+'.docx',await toDocx());
   else printPdf()}catch(e){st('export failed: '+e.message)}}
@@ -555,7 +562,7 @@ function restore(){try{const d=JSON.parse($('bk').value);if(!Array.isArray(d.not
 let INK=[],inkOn=false,itool='pen',cs=null,inkDirty=false,inkArm=0;
 const inkCv=$('inkCv'),ix=inkCv.getContext('2d');
 function setTool(t){itool=t;['pen','marker','eraser'].forEach(x=>$('t'+x).classList.toggle('act',x===t))}
-function inkSize(){const d=Math.min(devicePixelRatio||1,2),w=$('edw').clientWidth,h=$('edw').clientHeight;inkCv.width=w*d;inkCv.height=h*d;ix.setTransform(d,0,0,d,0,0);inkDraw()}
+function inkSize(){const d=Math.min(devicePixelRatio||1,2),w=Math.min($('edw').clientWidth,2600),h=Math.min($('edw').clientHeight,2600);inkCv.width=w*d;inkCv.height=h*d;ix.setTransform(d,0,0,d,0,0);inkDraw()}
 function strokePath(s,sx,sy){const p=s.p;if(!p.length)return;ix.lineCap=ix.lineJoin='round';ix.strokeStyle=s.c;ix.globalAlpha=s.m?.35:1;ix.lineWidth=s.m?s.w*4:s.w;ix.beginPath();
  ix.moveTo(p[0][0]-sx,p[0][1]-sy);
  if(p.length===1)ix.lineTo(p[0][0]-sx+.01,p[0][1]-sy);
@@ -624,7 +631,7 @@ $('lang2').innerHTML=$('lang').innerHTML;
 function chg(t){(t===ed2?changed2:changed)()}
 function changed2(){dirty2=true;st('typing (second pane)…');ps(2,'unsaved…');clearTimeout(timer2);timer2=setTimeout(flush2,CFG.auto)}
 async function flush2(force){if(!cur2||!tok)return;clearTimeout(timer2);if(!force&&!dirty2)return;const n=cur2;n.html=ed2.innerHTML;n.t=Date.now();dirty2=false;st('saving…');
- try{await save1(n);st('saved to Supabase ✓');ps(2,'saved ✓ '+tm())}catch(e){dirty2=true;st('SAVE FAILED (second pane): '+e.message);ps(2,'SAVE FAILED')}renderList()}
+ try{await save1(n);st('saved to Supabase ✓');ps(2,'saved ✓ '+tm())}catch(e){if(cur2===n)dirty2=true;RETRY.add(n);st('SAVE FAILED, will retry: '+e.message);ps(2,'SAVE FAILED')}renderList()}
 function fill2(){if(!sp.classList.contains('on'))return;const sel=$('n2'),list=[...notes].filter(n=>n!==cur&&!n.locked).sort((a,b)=>b.t-a.t),sig=list.map(n=>n.id+title(n)).join('|')+(cur2?cur2.id:'');
  if(sel._sig===sig)return;sel._sig=sig;sel.innerHTML='';const add=(v,t)=>{const o=document.createElement('option');o.value=v;o.textContent=t;sel.appendChild(o)};
  add('__new','+ new empty note');list.forEach(n=>add(n.id,title(n)));if(cur2&&!list.includes(cur2))add(cur2.id,title(cur2));sel.value=cur2?cur2.id:'__new'}
@@ -649,22 +656,25 @@ $('tbSize').onchange=e=>{const v=+e.target.value;e.target.value='';if(v&&!selPx(
 
 /* ---------- copy and paste: keep formatting or plain text ---------- */
 let plainNext=false,LP=null,lpT=null,copyMode='rich';
-const t2t=h=>new DOMParser().parseFromString(h||'','text/html').body.textContent;
-function doPaste(cd,mode){if(mode==='rich'&&cd.html)document.execCommand('insertHTML',false,acHtml(clean(cd.html)));else document.execCommand('insertText',false,acText(cd.text||t2t(cd.html)))}
+const t2t=h=>new DOMParser().parseFromString((h||'').replace(/<\/(p|div|li|tr|h\d)>|<br\s*\/?>/gi,'\n'),'text/html').body.textContent;
+/* "no enter": every line break (and blank line) becomes one space; no space is added between Chinese/Japanese characters */
+const CJK='\\u3040-\\u30ff\\u3400-\\u9fff\\uff00-\\uffef';
+function noEnter(t){return (t||'').replace(new RegExp('(['+CJK+'])[ \\t]*[\\r\\n\\u2028\\u2029]+[ \\t]*(?=['+CJK+'])','g'),'$1').replace(/[ \t]*[\r\n\u2028\u2029]+[ \t]*/g,' ').trim()}
+function doPaste(cd,mode){if(mode==='rich'&&cd.html)document.execCommand('insertHTML',false,acHtml(clean(cd.html)));else{const t=cd.text||t2t(cd.html);document.execCommand('insertText',false,acText(mode==='noenter'?noEnter(t):t))}}
 function showPB(){$('pasteBar').classList.add('show');clearTimeout(lpT);lpT=setTimeout(hidePB,9000)}
 function hidePB(){$('pasteBar').classList.remove('show');LP=null}
 function repaste(mode){if(!LP||LP.mode===mode)return;const h=LP.host;h.focus();document.execCommand('undo');doPaste(LP.cd,mode);LP.mode=mode;chg(h);clearTimeout(lpT);lpT=setTimeout(hidePB,6000)}
 async function menuPaste(mode){restoreSel();try{const cd={html:'',text:''};
- if(mode==='plain'||!navigator.clipboard.read)cd.text=await navigator.clipboard.readText();
+ if(mode!=='rich'||!navigator.clipboard.read)cd.text=await navigator.clipboard.readText();
  else for(const it of await navigator.clipboard.read()){if(it.types.includes('text/html'))cd.html=await(await it.getType('text/html')).text();if(it.types.includes('text/plain'))cd.text=await(await it.getType('text/plain')).text()}
  const h=restoreSel();doPaste(cd,mode);LP={cd,mode,host:h};showPB()}
  catch(e){st('the browser blocked clipboard access: press Ctrl+V (keep formatting) or Ctrl+Shift+V (plain text)')}}
 function doCopy(e,cut){const s=getSelection();if(!s.rangeCount||s.isCollapsed)return;e.preventDefault();const d=document.createElement('div');d.appendChild(s.getRangeAt(0).cloneContents());
- e.clipboardData.setData('text/plain',s.toString());if(copyMode!=='plain')e.clipboardData.setData('text/html',d.innerHTML);if(cut){document.execCommand('delete');chg(e.currentTarget)}}
+ e.clipboardData.setData('text/plain',copyMode==='noenter'?noEnter(s.toString()):s.toString());if(copyMode==='rich')e.clipboardData.setData('text/html',d.innerHTML);if(cut){document.execCommand('delete');chg(e.currentTarget)}}
 for(const x of [ed,ed2]){x.addEventListener('copy',e=>doCopy(e,false));x.addEventListener('cut',e=>doCopy(e,true));
  x.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.shiftKey&&e.key.toLowerCase()==='v'){plainNext=true;setTimeout(()=>plainNext=false,800)}else if(LP&&!e.ctrlKey&&!e.metaKey&&e.key.length===1)hidePB()})}
 function menuCopy(mode){const t=restoreSel();const s=getSelection();if(s.isCollapsed){st('select some text first');return}
- if(mode==='cut'){copyMode='rich';document.execCommand('cut')}else{copyMode=mode;document.execCommand('copy');st(mode==='plain'?'copied as plain text':'copied with formatting')}copyMode='rich'}
+ if(mode==='cut'){copyMode='rich';document.execCommand('cut')}else{copyMode=mode;document.execCommand('copy');st(mode==='plain'?'copied as plain text':mode==='noenter'?'copied without Enter between lines':'copied with formatting')}copyMode='rich'}
 
 /* ---------- tables: resize with the mouse, borders, rows and columns ---------- */
 function curCell(){const q=paneOf(AE),r=R[q];if(!r)return null;const n=r.startContainer,el=n&&(n.nodeType===1?n:n.parentElement),c=el&&el.closest('td,th');return c&&EL(q).contains(c)?c:null}
