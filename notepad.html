@@ -172,6 +172,7 @@ footer{border-top:0;padding:4px 14px;background:transparent}
    <button onclick="closeMenus();menuCopy('rich')">Copy (keep formatting)</button>
    <button onclick="closeMenus();menuCopy('plain')">Copy as plain text</button>
    <button onclick="closeMenus();menuCopy('noenter')">Copy (no enter)</button>
+   <button onclick="closeMenus();copyAll()">Copy whole note (no enter)</button>
    <button onclick="closeMenus();menuPaste('rich')">Paste (keep formatting)<span class="k">Ctrl+V</span></button>
    <button onclick="closeMenus();menuPaste('plain')">Paste as plain text<span class="k">Ctrl+Shift+V</span></button>
    <button onclick="closeMenus();menuPaste('noenter')">Paste (no enter)</button><hr>
@@ -255,6 +256,7 @@ footer{border-top:0;padding:4px 14px;background:transparent}
    <label>Tab key inserts <select id="cTab"><option value="2">2 spaces</option><option value="4">4 spaces</option><option value="8">8 spaces</option></select></label>
    <label><input type="checkbox" id="cStat"> show status bar</label>
    <label>Ctrl+V pastes <select id="cPaste"><option value="rich">keep formatting</option><option value="plain">plain text only</option><option value="noenter">no enter (lines joined)</option></select></label>
+   <label>"No enter" puts between lines <select id="cSep"><option value="space">a space</option><option value="comma">a comma ,</option><option value="semi">a semicolon ;</option><option value="pipe">a pipe |</option><option value="slash">a slash /</option><option value="tab">a tab</option><option value="bslash">the characters \n</option><option value="custom">my own text…</option></select></label><input id="cSepC" placeholder="my own separator" style="width:150px">
    <label>auto-lock locked notes after <input type="number" id="cIdle" min="0" max="240" style="width:70px"> min idle (0 = never)</label>
    <div class="sec">Theme · 26 built in. Pick one, then change any colour (saved to your account)</div>
    <select id="thSel" onchange="setTheme(this.value)"></select><button onclick="thReset()">reset this theme</button>
@@ -373,14 +375,15 @@ function acText(t){if(!ac)return t;const ks=Object.keys(CUSTOM).sort((a,b)=>b.le
  if(W)parts.push('(?<![\\p{L}\\p{M}\\d])(?:'+W+')(?![\\p{L}\\p{M}\\d])');if(S)parts.push('(?:'+S+')');
  return t.replace(new RegExp(parts.join('|'),'giu'),w=>{let r=CUSTOM[w.toLowerCase()];if(r===undefined)return w;if(w.length>1&&w[0]===w[0].toUpperCase()&&w[0]!==w[0].toLowerCase())r=r[0].toUpperCase()+r.slice(1);return r})}
 function acHtml(h){if(!ac||!Object.keys(CUSTOM).length)return h;const d=new DOMParser().parseFromString(h,'text/html'),w=document.createTreeWalker(d.body,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode())n.data=acText(n.data);return d.body.innerHTML}
+$('cSep').onchange=$('cSepC').oninput=()=>{CFG.sep=$('cSep').value;CFG.sepc=$('cSepC').value;pushCfg()};
 $('cAC').addEventListener('input',()=>{CFG.ac=$('cAC').value;parseAC()});
 function applyCfg(){spell=CFG.spell!==false;ac=CFG.acOn!==false;fs=CFG.fs||15;ed.style.fontSize=ed2.style.fontSize=fs+'px';
  document.documentElement.dataset.theme=THEMES[CFG.theme]?CFG.theme:'dark';buildTheme();$('lang').value=CFG.lang||'en';setLang(true);
  APP.classList.toggle('nobar',!!CFG.bar);APP.classList.toggle('noside',!!CFG.side);APP.classList.toggle('nostat',CFG.stat===false);
- parseAC();$('cAuto').value=CFG.auto;$('cTab').value=CFG.tab;$('cStat').checked=CFG.stat!==false;$('cIdle').value=CFG.idle;$('cPaste').value=CFG.pm||'rich';$('cAC').value=CFG.ac||'';$('acct').textContent='signed in as '+email;applyFlags()}
+ parseAC();$('cAuto').value=CFG.auto;$('cTab').value=CFG.tab;$('cStat').checked=CFG.stat!==false;$('cIdle').value=CFG.idle;$('cPaste').value=CFG.pm||'rich';$('cSep').value=CFG.sep||'pipe';$('cSepC').value=CFG.sepc||'';$('cAC').value=CFG.ac||'';$('acct').textContent='signed in as '+email;applyFlags()}
 function pushCfg(){CFG.fs=fs;CFG.spell=spell;CFG.acOn=ac;CFG.lang=$('lang').value;CFG.bar=APP.classList.contains('nobar');CFG.side=APP.classList.contains('noside');CFG.theme=document.documentElement.dataset.theme||'';
  clearTimeout(cfgT);cfgT=setTimeout(()=>put([{id:'settings:'+uid,data:{cfg:CFG},t:Date.now()}]).catch(e=>st('settings not saved: '+e.message)),700)}
-function saveCfg(){CFG.auto=Math.max(200,+$('cAuto').value||600);CFG.tab=+$('cTab').value||2;CFG.stat=$('cStat').checked;CFG.idle=Math.max(0,+$('cIdle').value||0);CFG.pm=$('cPaste').value;CFG.ac=$('cAC').value;
+function saveCfg(){CFG.auto=Math.max(200,+$('cAuto').value||600);CFG.tab=+$('cTab').value||2;CFG.stat=$('cStat').checked;CFG.idle=Math.max(0,+$('cIdle').value||0);CFG.pm=$('cPaste').value;CFG.sep=$('cSep').value;CFG.sepc=$('cSepC').value;CFG.ac=$('cAC').value;
  parseAC();APP.classList.toggle('nostat',!CFG.stat);pushCfg();st('settings saved ✓')}
 function applyFlags(){ed.spellcheck=spell;$('spBtn').textContent='Spell check: '+(spell?'ON':'OFF');$('acBtn').textContent='Auto-correct: '+(ac?'ON':'OFF')}
 function toggleSpell(){spell=!spell;applyFlags();pushCfg()}
@@ -659,7 +662,13 @@ let plainNext=false,LP=null,lpT=null,copyMode='rich';
 const t2t=h=>new DOMParser().parseFromString((h||'').replace(/<\/(p|div|li|tr|h\d)>|<br\s*\/?>/gi,'\n'),'text/html').body.textContent;
 /* "no enter": every line break (and blank line) becomes one space; no space is added between Chinese/Japanese characters */
 const CJK='\\u3040-\\u30ff\\u3400-\\u9fff\\uff00-\\uffef';
-function noEnter(t){return (t||'').replace(new RegExp('(['+CJK+'])[ \\t]*[\\r\\n\\u2028\\u2029]+[ \\t]*(?=['+CJK+'])','g'),'$1').replace(/[ \t]*[\r\n\u2028\u2029]+[ \t]*/g,' ').trim()}
+const SEPS={space:' ',comma:', ',semi:'; ',pipe:' | ',slash:' / ',tab:'\t',bslash:'\\n'};
+function sepText(){const k=CFG.sep||'pipe';return k==='custom'?(CFG.sepc||' '):(SEPS[k]??' | ')}
+function noEnter(t){const sep=sepText();t=(t||'').trim();
+ if(sep===' ')t=t.replace(new RegExp('(['+CJK+'])[ \\t]*[\\r\\n\\u2028\\u2029]+[ \\t]*(?=['+CJK+'])','g'),'$1');
+ return t.replace(/[ \t]*[\r\n\u2028\u2029]+[ \t]*/g,()=>sep)}
+async function writeClip(t){try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();document.execCommand('copy');a.remove()}}
+function copyAll(){const t=noEnter(EL(paneOf(AE)).innerText);if(!t){st('nothing to copy');return}writeClip(t);st('whole note copied, lines joined with '+JSON.stringify(sepText()))}
 function doPaste(cd,mode){if(mode==='rich'&&cd.html)document.execCommand('insertHTML',false,acHtml(clean(cd.html)));else{const t=cd.text||t2t(cd.html);document.execCommand('insertText',false,acText(mode==='noenter'?noEnter(t):t))}}
 function showPB(){$('pasteBar').classList.add('show');clearTimeout(lpT);lpT=setTimeout(hidePB,9000)}
 function hidePB(){$('pasteBar').classList.remove('show');LP=null}
@@ -674,7 +683,7 @@ function doCopy(e,cut){const s=getSelection();if(!s.rangeCount||s.isCollapsed)re
 for(const x of [ed,ed2]){x.addEventListener('copy',e=>doCopy(e,false));x.addEventListener('cut',e=>doCopy(e,true));
  x.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.shiftKey&&e.key.toLowerCase()==='v'){plainNext=true;setTimeout(()=>plainNext=false,800)}else if(LP&&!e.ctrlKey&&!e.metaKey&&e.key.length===1)hidePB()})}
 function menuCopy(mode){const t=restoreSel();const s=getSelection();if(s.isCollapsed){st('select some text first');return}
- if(mode==='cut'){copyMode='rich';document.execCommand('cut')}else{copyMode=mode;document.execCommand('copy');st(mode==='plain'?'copied as plain text':mode==='noenter'?'copied without Enter between lines':'copied with formatting')}copyMode='rich'}
+ if(mode==='cut'){copyMode='rich';document.execCommand('cut')}else{copyMode=mode;document.execCommand('copy');st(mode==='plain'?'copied as plain text':mode==='noenter'?'copied, lines joined with '+JSON.stringify(sepText()):'copied with formatting')}copyMode='rich'}
 
 /* ---------- tables: resize with the mouse, borders, rows and columns ---------- */
 function curCell(){const q=paneOf(AE),r=R[q];if(!r)return null;const n=r.startContainer,el=n&&(n.nodeType===1?n:n.parentElement),c=el&&el.closest('td,th');return c&&EL(q).contains(c)?c:null}
