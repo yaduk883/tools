@@ -48,3 +48,12 @@ html body #login button:first-of-type{background:var(--selbg);color:var(--selfg)
 html[data-theme="dark"] body,html[data-theme="dark"] body #login{background:#0a0a0f}
 html[data-theme="dark"] body .app .plus,html[data-theme="dark"] body #login button:first-of-type{background:linear-gradient(90deg,#a99dff,#4fe3c8)}
 html[data-theme="dark"] body .app .n.on{background:linear-gradient(135deg,#262047,#14303a)}
+
+/* formatting buttons in the same row as File, Edit, Insert, View, Settings */
+html body .app header{flex-wrap:wrap;row-gap:4px}
+html body .app header .bar{flex:0 1 auto;min-width:0;flex-wrap:wrap;background:none;border:0;border-radius:0;padding:0}
+html body .app header .bar button{min-width:32px;padding:4px 8px}
+html body .app header .sep{margin:0 3px}
+@media(max-width:700px){
+  html body .app header .bar{flex:1 1 100%;order:3;flex-wrap:nowrap;overflow-x:auto}
+}
