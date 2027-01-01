@@ -791,7 +791,7 @@ addButton($('pTbl'),'Auto-format table',autoFormatTables);
   let drag=null;
   const onLeft=e=>{
     const c=e.target.closest&&e.target.closest('td,th');
-    return c&&c.cellIndex===0&&Math.abs(e.clientX-c.getBoundingClientRect().left)<=6?c:null;
+    return c&&c.cellIndex===0&&Math.abs(e.clientX-c.getBoundingClientRect().left)<=12?c:null;
   };
   host.addEventListener('pointerdown',e=>{
     const c=onLeft(e); if(!c||e.button!==0)return;
@@ -807,6 +807,41 @@ addButton($('pTbl'),'Auto-format table',autoFormatTables);
   const end=()=>{if(drag){drag=null;chg(host)}};
   host.addEventListener('pointerup',end);
   host.addEventListener('pointercancel',end);
+});
+</script>
+  <script>
+const GRAB=12;
+edgeAt=function(e,host){
+  const c=e.target.closest&&e.target.closest('td,th');
+  if(!c||!host.contains(c))return null;
+  const r=c.getBoundingClientRect();
+  if(r.right-e.clientX<=GRAB)return{c,k:'col'};
+  if(e.clientX-r.left<=GRAB){
+    if(c.cellIndex===0)return null; // left side of table
+    return{c:c.parentElement.cells[c.cellIndex-1],k:'col'};
+  }
+  if(r.bottom-e.clientY<=8)return{c,k:'row'};
+  return null;
+};
+
+// coloured guide line (not saved in your note)
+const guide=document.createElement('div');
+guide.style.cssText='position:fixed;display:none;pointer-events:none;z-index:40;background:var(--ac)';
+document.body.appendChild(guide);
+function showGuide(x,y,w,h){
+  Object.assign(guide.style,{display:'block',left:x+'px',top:y+'px',width:w+'px',height:h+'px'});
+}
+document.addEventListener('pointermove',e=>{
+  if(e.buttons)return void(guide.style.display='none');
+  const host=e.target.closest&&e.target.closest('.edt');
+  const c=host&&e.target.closest('td,th');
+  if(!c)return void(guide.style.display='none');
+  const g=edgeAt(e,host), t=c.closest('table').getBoundingClientRect();
+  const leftSide=c.cellIndex===0&&e.clientX-c.getBoundingClientRect().left<=GRAB;
+  if(leftSide)showGuide(t.left-2,t.top,4,t.height);
+  else if(!g)guide.style.display='none';
+  else if(g.k==='col')showGuide(g.c.getBoundingClientRect().right-2,t.top,4,t.height);
+  else showGuide(t.left,g.c.getBoundingClientRect().bottom-2,t.width,4);
 });
 </script>
 </body>
