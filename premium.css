@@ -1,0 +1,45 @@
+/* Dark Premium for notepad.html. No scripts, works whatever theme is saved. */
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&display=swap');
+
+html:root{
+  --bg:#13141a !important;--bg2:#181922 !important;--fg:#f2f2f7 !important;--dim:#a0a3b5 !important;
+  --bd:#2b2e3d !important;--ac:#a99dff !important;--sel:#262047 !important;--selbg:#4fe3c8 !important;
+  --selfg:#0a0a0f !important;--ui:Manrope,'Noto Sans Malayalam',system-ui,sans-serif !important;
+  color-scheme:dark !important;
+}
+html body{background:#0a0a0f;font-family:var(--ui)}
+html body .app{gap:10px;padding:10px}
+html body .app header,html body .app aside,html body .app .bar,html body .app .split{background:var(--bg);border:1px solid var(--bd);border-radius:18px}
+html body .app header{padding:6px 12px}
+html body .app aside{overflow:hidden}
+html body .app main{gap:10px}
+html body .app .stat{color:#4fe3c8}
+
+/* New note button on top, search below */
+html body .app aside .top{flex-direction:column-reverse;align-items:stretch;padding:12px;gap:10px}
+html body .app aside .top input{flex:none;min-height:44px}
+html body .app .plus{min-height:48px;border:0;background:linear-gradient(90deg,#a99dff,#4fe3c8);color:#0a0a0f;font-size:15px;font-weight:800}
+html body .app .plus::after{content:' New note'}
+html body .app .n{border:1px solid var(--bd);border-radius:14px;margin:6px 10px;width:calc(100% - 20px)}
+html body .app .n.on{border-color:var(--ac);background:linear-gradient(135deg,#262047,#14303a)}
+
+/* Toolbar at the top, every button visible */
+html body .app .bar{flex-wrap:wrap;overflow:visible;max-height:none;padding:6px 8px;flex:none}
+html body .app .bar button{min-width:38px;min-height:38px}
+
+html body .app .split{overflow:hidden}
+html body .app .edt{padding:40px 7%;line-height:2;font-family:Manrope,'Noto Sans Malayalam','Noto Sans Devanagari','Noto Sans Tamil',sans-serif}
+html body .dd,html body #pasteBar,html body #pSet,html body #pBackup{background:#1c1d27;border-color:#33364a;border-radius:14px}
+html body .app .panel{border-radius:14px}
+html body .app footer{justify-content:center}
+
+html body #login{background:#0a0a0f}
+html body #login .box{background:var(--bg);border:1px solid var(--bd);border-radius:22px;padding:28px}
+html body #login button{min-height:44px;border-color:var(--bd)}
+html body #login button:first-of-type{background:linear-gradient(90deg,#a99dff,#4fe3c8);color:#0a0a0f;font-weight:800}
+
+@media(max-width:700px){
+  html body .app{gap:6px;padding:6px}
+  html body .app .bar{flex-wrap:nowrap;overflow-x:auto}
+  html body .app .edt{padding:18px}
+}
