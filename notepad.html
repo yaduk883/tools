@@ -715,6 +715,30 @@ for(const x of [ed,ed2]){
 inkSize();
 </script>
   <script>document.querySelector('header .mb').after(document.getElementById('bar'));</script>
+  <script>
+function stripColours(h){
+  const d=new DOMParser().parseFromString(h,'text/html');
+  d.body.querySelectorAll('*').forEach(e=>{
+    ['color','background','background-color'].forEach(p=>e.style&&e.style.removeProperty(p));
+    e.removeAttribute('color'); e.removeAttribute('bgcolor');
+  });
+  return d.body.innerHTML;
+}
+// clean colours from everything you paste
+const originalPaste=doPaste;
+doPaste=(cd,mode)=>originalPaste(cd.html?{...cd,html:stripColours(cd.html)}:cd,mode);
+
+// button to clean a note you already pasted into
+const fix=document.createElement('button');
+fix.textContent='Remove colours from this note';
+fix.onclick=()=>{
+  closeMenus();
+  if(ed.contentEditable==='false')return;
+  ed.innerHTML=stripColours(ed.innerHTML);
+  changed();
+};
+$('spBtn').parentElement.appendChild(fix);
+</script>
 </body>
   <link rel="stylesheet" href="premium.css">
 </html>
