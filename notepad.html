@@ -739,6 +739,36 @@ fix.onclick=()=>{
 };
 $('spBtn').parentElement.appendChild(fix);
 </script>
+  <script>
+function autoFormatTables(){
+  const q=paneOf(AE), el=EL(q), r=R[q];
+  if(el.contentEditable==='false')return;
+  const tables=r?[...el.querySelectorAll('table')].filter(t=>r.intersectsNode(t)):[];
+  if(!tables.length){st('select a table, or click inside it, first');return}
+  tables.forEach(t=>{
+    [t,...t.querySelectorAll('*')].forEach(e=>{
+      const {fontWeight,fontStyle,textDecoration}=e.style;
+      ['style','class','width','height','bgcolor','color','border','face','size'].forEach(a=>e.removeAttribute(a));
+      Object.assign(e.style,{fontWeight,fontStyle,textDecoration});
+    });
+    Object.assign(t.style,{width:'100%',borderCollapse:'collapse',tableLayout:'auto'});
+    [...t.rows].forEach((row,i)=>[...row.cells].forEach(c=>{
+      Object.assign(c.style,{border:'1px solid var(--bd)',padding:'8px 12px',
+        verticalAlign:'top',textAlign:'left',wordBreak:'normal',overflowWrap:'normal'});
+      if(i===0)Object.assign(c.style,{background:'var(--sel)',fontWeight:'bold'});
+    }));
+  });
+  chg(el);
+  st('table formatted');
+}
+// add the button to Table tools and to the Edit menu
+[$('pTbl'),$('spBtn').parentElement].forEach(box=>{
+  const b=document.createElement('button');
+  b.textContent='Auto-format table';
+  b.onclick=()=>{closeMenus();autoFormatTables()};
+  box.appendChild(b);
+});
+</script>
 </body>
   <link rel="stylesheet" href="premium.css">
 </html>
