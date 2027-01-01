@@ -766,6 +766,9 @@ inkSize();
 <script>
 THEMES.premium={n:'Dark Premium',d:1};
 CFG.theme='premium';
+/* switch once, even if another theme was saved earlier */
+const baseApplyCfg=applyCfg;
+applyCfg=function(){const first=!CFG.premiumOnce;if(first){CFG.theme='premium';CFG.premiumOnce=true}baseApplyCfg();if(first)pushCfg()};
 document.documentElement.dataset.theme='premium';
 $('hlc').value='#4b3f8f';
 $('fgc').value='#4fe3c8';
